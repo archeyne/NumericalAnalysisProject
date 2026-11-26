@@ -1,0 +1,101 @@
+(Transcrito por TurboScribe. Actualizar a Ilimitado para eliminar este mensaje.)
+
+¿Qué tiempos que tienen? ¿Cómo? Dos semanas. ¿Dos semanas para qué? ¿Para entregar el proyecto? Sí, para sustentarlo. ¿Qué? Pues el semestre se acaba en tres semanas, ¿no? Supongo que la última semana será de sustentaciones.
+
+No sé, no sé. No sé, no sé cómo Garbis estará manejando eso este semestre. Pero no sé con lo que ustedes plantean en el archivo que me enviaron.
+
+El año está más que bien. Digamos, yo pensé que había más tiempo. Yo no tengo conocimiento de en qué semana del semestre vamos.
+
+Pero, digamos, algo importante que ustedes deben hacer ahí. Espera, abro el documento de lo que ustedes me enviaron. ¿Lo tienes ahí a la mano, Alan, quizás? Sí.
+
+Entonces, digamos de análisis, ¿le puedes dar un poco de zoom? Gracias. No, pues, digamos ahí lo importante, Alan, es que... Miren que cuando yo les pasé un documento, ustedes se pueden pasar en ese documento para hacer el proyecto. Yo ya había trabajado en ese proyecto hace rato.
+
+Nosotros lo hicimos en ese entonces desde el enfoque de análisis funcional. Sin embargo, la curva de aprendizaje de análisis funcional no es que sea tan sencilla en dos semanas. Si tuviera más tiempo, yo les diría que lo hicieran desde ese enfoque, pero no.
+
+Entonces, acá lo importante es... Ustedes me mencionaron que tienen dos problemas. Uno es a partir de... Bueno, resolver el problema inverso lineal. Problema inverso lineal, según lo que está planteado ahí, es lineal finito.
+
+Eso es algo que deben tener en cuenta dentro del proyecto, que normalmente van a estar trabajando con matrices. Y el segundo problema es resolver... Bueno, recuperar una función a partir de su integral ahí. Ahí ya, si lo van a hacer... No lo recomiendo que lo hagan de manera infinito-dimensional, porque ya les tocaría meterse con cosas de análisis funcional.
+
+Y el tiempo no sé si les alcanza. Les diría que, así como yo les envié la presentación hace unas semanas, que discreticen. Entonces, en la discretización del problema de la integral, hay una cosa importante y es... Bueno, hay dos cosas importantes.
+
+Primero, la parte integral que ustedes tienen ahí, o bueno, el problema integral que ustedes tienen ahí, pues la solución es derivarla. Esa es la solución más sencilla. Pero hay diferentes formas de diferenciar y más... Bueno, hay diferentes formas de diferenciar numéricamente.
+
+Yo en la charla que estuve allá en la clase de análisis numérico, les di la más sencilla. Si ustedes invierten ese operador de diferenciar, les da el operador integral. Y es el operador más sencillo, que es el de sumar y derrimar.
+
+Ahí ustedes lo tienen. Entonces, primero, si se van a quedar con esos dos operadores, les falta, digamos, de este anteproyecto, les faltaría meter cotas de error o convergencia, alguna de las dos. Entonces, las cotas de error, por ejemplo, en la diferenciación.
+
+En la diferenciación... En la diferenciación numérica, eso es algo que seguramente ustedes lo pueden mirar en alguno de los libros que están siguiendo para el curso. En Cheney, creo que es uno de ellos. En la diferenciación numérica hay unas cotas de error que ustedes pueden mirar.
+
+O sea, si la función es continua, diferenciable, o dos veces diferenciable, entonces la diferenciación numérica les va a dar una aproximación del orden del tamaño del intervalo al cuadrado. Es solo un ejemplo. Esa es una.
+
+La otra es con sumas de Riemann. Cuando ustedes están haciendo sumas de Riemann, pues hay muchos métodos de integración. Hay sumas de Riemann, hay cuadratura gaussiana, hay regla de trapezo, regla de Simpson, etcétera.
+
+Hay un montón. Pero por tiempo les recomiendo que solo se vayan con la regla del rectángulo, las sumas de Riemann, como tienen ahí. Y también probar cotas del error.
+
+O sea, la idea es que ustedes vayan mirando el error porque esa es la idea del curso. La otra es... Otra cosa que yo haya revisado ahí... Ah, bueno. Todas esas pruebas de que, digamos, que tienen que el determinante de la matriz G es igual a H a la N, pues también lo tienen que hacer ustedes, deducir por qué ocurre eso.
+
+¿Qué otra cosa les digo? Ah, otra cosa importante sobre la estabilidad, o bueno, más sobre el error, es que hagan varios experimentos numéricos sobre la propagación del error. Digamos, cuando ustedes están trabajando... Bueno, en el modelo lineal inverso no se ve tanto, pero al igual si tengan en cuenta como que si yo tengo un error acá, ¿cuál es su dimensión? ¿Cuál es su valor máximo que puede tomar? Ese parámetro épsilon que ustedes tienen ahí en la segunda sección en errores de estabilidad. Algo importante acá, y es para que no se compliquen tanto, es hacer datos simulados.
+
+Entonces, ustedes simulan datos, saben cuál es la respuesta correcta, o por ejemplo, en el problema de recuperación de una función a partir de su integral, saben cuál es M, la función M, la que está en el integral, y pues integran y obtienen una expresión analítica para D. Entonces, dado que ustedes saben M, pues pueden calcular medidas de error, como si muevo, no sé, el parámetro de lambda de la regularización, entonces me va a dar un error mayor o un error menor, pero porque tienen algo con que comparar. Eso sería, ese es un punto bastante importante, que tengan datos simulados. Y lo otro, no sé si les alcanza el tiempo, es hacerlo con datos no simulados, sino datos observados.
+
+Pero antes de eso, antes de eso, no creo que haya más comentarios al respecto. No, pues que estudien muy bien los métodos, la parte de la descomposición de valores singulares, que la hagan muy bien hecha, siempre desde la parte finita, desde la parte de álgebra lineal finita, no se vayan a meter con análisis funcional, porque ya cuando pasan al caso infinito, no se mantienen las cosas tan sencillas. Y ya no sé si tienen alguna pregunta específica.
+
+No, por mi parte sí, es como la orientación que yo necesitaba, así como para mandar ahorita, pero no sé si Ana o José. No, pues de momento no, a uno le salen dudas, es cuando ya está en el proceso, ¿te podríamos, de por casualidad, molestar con alguna mensaje, si sale alguna duda? Sí, sí, si quieren, para no ser tan formales, me escriben por el chat de Gmail. Perfecto.
+
+Si lo usan. Pero pues no sé, o sea, primero, antes de seguir con el, o sea, antes de pensar hacer un caso con datos observados, que sacaran de alguna base de datos que encontraba en internet, hagan esto bien hecho y entiendan por qué pasa, o bueno, por qué pasa lo que pasa, que a veces no, el problema lineal inverso se les vuelve complicado. Hay una cosa acá que deben tener en cuenta, ustedes mencionan aquí problema inverso, problema inverso, pero no justifican la regularización, o bueno, no me acuerdo si lo justifican.
+
+Entonces hay algo que les puede aportar un poco, es, ustedes tienen el problema inverso, que es a partir de unos datos, recuperar unos parámetros, pero hay problemas que son sencillos, que ustedes, por ejemplo, no van a tener, o sea, si los datos tienen ruido, los parámetros no se van a ver tan afectados, pero acá además de que el problema inverso sea recuperar los parámetros, deben tener una cosa en cuenta, y es que el problema, en algunos casos, o en la mayoría de los casos, el problema está mal planteado. No sé si se acuerdan que, que, bueno, un problema bien planteado es que exista la solución, esa solución sea única, y que la solución sea continua respecto a los datos. Eso normalmente no pasa en los problemas inversos, perdón, sí, en los problemas inversos, normalmente los problemas inversos falla alguna, o no existe la solución, no existe más de una solución, o, digamos, si ustedes tienen los datos y le dan un poquito de error, la solución, los parámetros estimados va a cambiar mucho, entonces no se tiene la continuidad respecto a los datos, eso es lo más importante.
+
+Eso es un comentario que se me había olvidado decirles. ¿Preguntan ese comentario? ¿Sí fue claro? Sí, porque a veces pues va a estar mal planteado. Sí, sí, eso, digamos, lo pueden ver en el libro de Caipio y Misomersalo.
+
+Eso. ¿Qué otra cosa les sugiero? Ah, bueno, algo importante acá es una cosa que yo había leído en su anteproyecto, y es que bueno, a entender muy bien, ustedes tienen los valores singulares que son positivos, o bueno, no negativos, va de 0 hacia infinito positivo. Ahí lo importante, o lo que va a producir el error, o que el problema sea mal planteado, van a ser los valores que están muy cercanos a 0. Entonces, esos valores singulares de la matriz G que estén muy cercanos a 0 van a ser como los culpables de todos los problemas van a ser esos valores singulares que estén muy cercanos a 0. Hay que definir qué significa muy cercano a 0 en el problema.
+
+Y a medida que ustedes aumenten la dimensión que ahí ustedes dicen que el refinamiento de la malla, a medida que ustedes refinen más la malla, van a tener el problema de que esos valores singulares se les va a hacer cada vez más pequeños. Eso es algo, digamos, que ustedes deben tener en cuenta al momento de que lo programen, que los resultados a medida que aumentan la malla, los valores singulares se van a hacer cada vez más chiquiticos. Entonces, van a haber más errores numéricos.
+
+Eso es sólo como una validación para cuando estén programando. Yo les iba a preguntar ahí, o bueno, ¿tienen alguna pregunta respecto a eso? No, no. Listo.
+
+Hay una cosita de notación y es que miren que en la sección 2 ustedes dicen álgebra linear numérica, sistemas AX igual a B, eliminación gaussiana con pivoteo escalado, dice PA igual a LEU. Esa matriz L es la misma que la matriz que aparece en el cuarto ítem de esa misma sección en regularización que dice SVD truncada, TSVD y TIKONOV. El mínimo de un problema de esa L es la misma.
+
+Ana, ¿cuándo usted se documentó la referencia fue la misma? Yo ahí les diría que no. Ahí creo que representan cosas diferentes. Entonces, simplemente tengan cuidado con eso, que no representan la misma cosa, esa L. Esa L tiene una interpretación.
+
+Cuando hagan el problema, tengan cuidado porque esa L puede ser como... Acá en este caso, su G es el operador integral discretizado. ¿Sí? Esa L puede ser, digamos, si ustedes ponen L igual a la identidad, significaría que no quieren una función M que sea tan grande. O sea, que no tomen valores tan grandes.
+
+Si le ponen que esa L sea un operador diferencial, o sea, que sea la primera derivada discreta, entonces están diciendo que quieren una función que tenga suavidad. Si ya, por ejemplo, le ponen segunda derivada, hay un operador L de segunda derivada, si quiere después se los comparte, entonces ahí ya tiene otra interpretación. O pueden hacer sumas de eso, digamos, ponerle la identidad más la primera derivada y les va a dar dos cosas, dos efectos, que sea suave la función y además que no sea tan grande en magnitud. 
+
+Entonces tengan cuidado con esa L. O sea, al principio, miren, váyanse por la identidad. Pero si se les genera problema, pues, si algo me preguntan, yo les sugiero ahí otras L, otras matrices L que pueden hacer. Y ya, muchachos, si les alcanza el tiempo, yo les tenía por ahí pensado un problema para para estimar un problema, sí, un problema de recuperación de una función a partir de su integral, con datos, pero pues sí, sí me preocupó un poquito el tiempo.
+
+Si, no. Pues igualmente si lo puedes compartir por el chat, para mirarlo. Sí, sí, dale.
+
+Yo ahorita lo escribo, lo escribo en una mano para verlo y se los comparto. A ver si tienen alguna duda, alguna pregunta. Si, no.
+
+A ponerse a trabajar en eso. Sí, sí, porque dos semanas se pasan rápido. Sí, tal cual.
+
+¿Están viendo otras materias? ¿Dime? ¿Qué otras materias están viendo en la línea? Yo estoy viendo complejidad con Montoya, que ya prácticamente la acabamos en el sentido de, al menos dejó una investigación, una investigación de algo que yo no entiendo. El curso fue como un poco caótico, el tipo llegaba despierto y hablaba de muchas cosas al mismo tiempo. Y pues obviamente tuvimos algunas cosas de problemas de AFN, de algunos tipos de grafos, de algunas autómatas, pero no sé si fue un curso muy caótico, la verdad.
+
+Así es Montoya. Es la verdad, yo no le decía mucho, como que ya tengo unas definitivas, me quedan cuatro, pero yo la verdad no te puedo decir exactamente qué vimos, porque todo fue un caos. Y yo estoy viendo hoy Intro a Crypto con Don Jaime, tenemos parciales de viernes.
+
+Don Jaime, no puedo creer que lo está dando este man que se dice siempre de página. Agustín, Agustín Moreno. Agustín, si hace tiempo no la veo.
+
+Ah, qué bueno. Él estaba rotando entre Sarri y Don Jaime. Si sabía que Agustín hacía pérdida bastante.
+
+Y José. No, pues yo estoy viendo grupos de anillos y estoy viendo algebra abstracta y computacional. Y pues ahí todavía estamos terminando.
+
+Pero tú eres de matemáticas. Yo soy de ciencias de la computación. Ah, ok.
+
+Acabas de matemáticas con grupos de anillos, sí. Pues sí, estoy en grupos de anillos. Ok.
+
+Sí, sí, sí. O sea, sé que creo que hasta ahí llega a matemáticas y ciencias de la computación, ¿no? Sí, sí, sí. Se puede decir.
+
+O sea, en la maya hay una parte que son las fundamentativas de matemáticas y uno puede elegir ahí entre semillas que hay en matemático, grafos, es combinatorio, y creo que hay una quinta. Pero pues sí, uno tiene que ver a dos de esas. En la personal a mí me faltan esas dos.
+
+Y la que se siga a crypto y ya. Y ya. Ah, bueno.
+
+Chévere, chévere. Ah, bueno, dejaste para... Dejaste análisis de un médico para... Sí, pues va a aparecer en la maya al final. Ah, qué raro.
+
+¿Las matemáticas están discutidas más atrás o...? Sí, yo la vi en quinto pero no me acuerdo en qué semestre apareció en la maya. Creo que en sexto o cuarto. Sí, no, o sea, dentro de la última disciplina obligatoria que tiene ese sexto.
+
+La última que aparece. Ok. Sí, ok.
+
+Entonces, ¿en maestría de qué?
+
+(Transcrito por TurboScribe. Actualizar a Ilimitado para eliminar este mensaje.)
