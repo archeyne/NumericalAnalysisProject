@@ -36,7 +36,10 @@ cells = [
     code_cell(
         "import sys\n"
         "from pathlib import Path\n"
-        "sys.path.insert(0, str(Path('src').resolve()))\n\n"
+        "for _p in (Path('src'), Path('..') / 'src'):\n"
+        "    if _p.exists():\n"
+        "        sys.path.insert(0, str(_p.resolve()))\n"
+        "        break\n\n"
         "import numpy as np\n"
         "import matplotlib.pyplot as plt\n"
         "from scipy.special import erf\n\n"
@@ -133,6 +136,7 @@ nb = {
     "cells": cells,
 }
 
-out = ROOT / "proyecto_problemas_inversos.ipynb"
+out = ROOT / "notebooks" / "proyecto_problemas_inversos.ipynb"
+out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(nb, indent=2, ensure_ascii=False), encoding="utf-8")
 print(f"Notebook creado en {out}")

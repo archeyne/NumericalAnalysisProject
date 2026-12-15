@@ -29,28 +29,29 @@ Los objetivos específicos son:
 
 ```text
 ProyectoNumerico/
-├── README.md                                 # Este archivo (guía general y estructura)
-├── Propuesta_Proyecto_Numérico.pdf           # Propuesta preliminar aprobada del proyecto
-├── AsesoriaCarlos.txt                        # Notas de asesoría con el grupo de problemas inversos
+├── README.md                                 # Portada: resumen, mapa del repo y enlace al informe
+├── requirements.txt                          # Dependencias de Python (numpy, scipy, matplotlib)
+├── .gitignore                                # Exclusión de temporales (__pycache__, *.aux, *.log)
 │
-├── informe/
+├── informe/                                  # [ENTREGABLE PRINCIPAL]
 │   ├── Informe_Proyecto_Numerico.tex         # Fuente LaTeX del informe final
 │   └── Informe_Proyecto_Numerico.pdf         # Informe final compilado (13 páginas; resultado principal)
 │
-├── proyecto_problemas_inversos.ipynb         # Cuaderno Jupyter interactivo (teoría + código + gráficas)
+├── notebooks/                                # [ENTREGABLE INTERACTIVO PROPIO]
+│   └── proyecto_problemas_inversos.ipynb     # Cuaderno Jupyter interactivo (teoría + código + gráficas)
 │
-├── src/
+├── src/                                      # [CÓDIGO PROPIO]
 │   ├── inverse_integral.py                   # Módulo 1D: matrices, solvers directos, TSVD y Tikhonov
 │   ├── run_experiments.py                    # Script que ejecuta los experimentos 1D y genera figuras/métricas
 │   ├── deconvolution_2d.py                   # Módulo 2D: kernels separables, Kronecker SVD, Tikhonov y TSVD
 │   ├── run_deconvolution_experiments.py      # Script que ejecuta los 2 casos 2D y genera figuras/métricas
-│   └── build_notebook.py                     # Script generador del cuaderno Jupyter
+│   └── build_notebook.py                     # Script generador del cuaderno en notebooks/
 │
-├── tests/
+├── tests/                                    # [VERIFICACIÓN PROPIA]
 │   ├── test_inverse_integral.py              # Pruebas unitarias y de verificación numérica 1D
 │   └── test_deconvolution_2d.py              # Pruebas unitarias de deconvolución 2D y Kronecker SVD
 │
-├── figures/
+├── figures/                                  # [SALIDAS GENERADAS]
 │   ├── fig1_condicionamiento_espectro.png    # Crecimiento de kappa_2(G) ~ O(1/h) y espectro singular
 │   ├── fig2_inversion_directa_fallo.png      # Fallo de inversión directa y competencia O(h) vs O(eps/h)
 │   ├── fig3_picard_y_filtros.png             # Condición discreta de Picard y factores de filtro
@@ -61,14 +62,18 @@ ProyectoNumerico/
 │   ├── fig8_deconv_caso1_movimiento.png      # Caso 1 2D: fantoma geométrico + movimiento horizontal
 │   └── fig9_deconv_caso2_gaussiano.png       # Caso 2 2D: textura suave + desenfoque gaussiano 2D
 │
-├── results/
+├── results/                                  # [MÉTRICAS REPRODUCIBLES]
 │   ├── summary.json                          # Resultados cuantitativos completos de los experimentos 1D
 │   └── deconvolution_summary.json            # Resultados cuantitativos de los experimentos 2D
 │
-└── Material de referencia (grupo de investigación):
-    ├── Introducci´on a problemas inversos.pdf
+├── sources/                                  # [DOCUMENTOS FUENTE / INSUMOS DE ORIGEN]
+│   ├── Propuesta_Proyecto_Numérico.pdf       # Propuesta preliminar aprobada del proyecto
+│   └── AsesoriaCarlos.txt                    # Notas de asesoría que guiaron el diseño metodológico
+│
+└── references/                               # [REFERENCIAS EXTERNAS / GRUPO DE INVESTIGACIÓN]
+    ├── Introduccion_a_problemas_inversos.pdf # Apuntes base sobre problemas inversos
     ├── Introduccion_a_problemas_inversos.ipynb
-    └── Deconvolucion.jl
+    └── Deconvolucion.jl                      # Notebook de referencia para deconvolución 2D en Julia
 ```
 
 ### Descripción de los componentes principales
@@ -86,18 +91,18 @@ ProyectoNumerico/
 
 Para comprender el proyecto de principio a fin (contexto, fundamentación teórica, implementación y resultados), se sugiere seguir este orden:
 
-1. **Contexto inicial:**
-   - Leer `Propuesta_Proyecto_Numérico.pdf` para conocer el planteamiento original y las preguntas centrales.
-   - Revisar `AsesoriaCarlos.txt` para entender las decisiones metodológicas (enfoque en álgebra lineal finita, demostración de $\det(\mathbf{G}) = h^N$, cotas de error de diferenciación/cuadratura y distinción entre $\mathbf{L}$ de $\mathbf{PA}=\mathbf{LU}$ y $\mathbf{L}$ de Tikhonov).
+1. **Contexto inicial (`sources/`):**
+   - Leer `sources/Propuesta_Proyecto_Numérico.pdf` para conocer el planteamiento original y las preguntas centrales.
+   - Revisar `sources/AsesoriaCarlos.txt` para entender las decisiones metodológicas (enfoque en álgebra lineal finita, demostración de $\det(\mathbf{G}) = h^N$, cotas de error de diferenciación/cuadratura y distinción entre $\mathbf{L}$ de $\mathbf{PA}=\mathbf{LU}$ y $\mathbf{L}$ de Tikhonov).
 2. **Informe completo (resultado principal):**
    - Leer `informe/Informe_Proyecto_Numerico.pdf` (13 páginas). Presenta de forma autocontenida la introducción, las demostraciones teóricas 1D, los métodos de regularización, la aplicación práctica en deconvolución 2D, todas las gráficas generadas y las tablas comparativas.
-3. **Exploración interactiva:**
-   - Abrir `proyecto_problemas_inversos.ipynb` para ejecutar paso a paso los experimentos en Python y visualizar los resultados directamente.
-4. **Código fuente y reproducibilidad:**
-   - Inspeccionar `src/inverse_integral.py` para revisar los detalles algorítmicos y `src/run_experiments.py` para ver cómo se generan las figuras y `results/summary.json`.
-   - Ejecutar las pruebas en `tests/test_inverse_integral.py` para validar cada propiedad matemática.
-5. **Material complementario del grupo de investigación:**
-   - Consultar `Introducci´on a problemas inversos.pdf`, `Introduccion_a_problemas_inversos.ipynb` y `Deconvolucion.jl` para profundizar en ecuaciones de Fredholm, análisis funcional en espacios de Hilbert y deconvolución de imágenes.
+3. **Exploración interactiva (`notebooks/`):**
+   - Abrir `notebooks/proyecto_problemas_inversos.ipynb` para ejecutar paso a paso los experimentos en Python y visualizar los resultados directamente.
+4. **Código fuente y reproducibilidad (`src/` y `tests/`):**
+   - Inspeccionar `src/inverse_integral.py` y `src/deconvolution_2d.py` para revisar los detalles algorítmicos, y `src/run_experiments.py` / `src/run_deconvolution_experiments.py` para ver cómo se generan las figuras y métricas.
+   - Ejecutar las pruebas en `tests/` para validar cada propiedad matemática.
+5. **Material de referencia (`references/`):**
+   - Consultar `references/Introduccion_a_problemas_inversos.pdf`, `references/Introduccion_a_problemas_inversos.ipynb` y `references/Deconvolucion.jl` para profundizar en ecuaciones de Fredholm, análisis funcional en espacios de Hilbert y deconvolución de imágenes.
 
 ---
 
@@ -107,7 +112,7 @@ Para comprender el proyecto de principio a fin (contexto, fundamentación teóri
 - Se demostró analíticamente que $\det(\mathbf{G}) = h^N \neq 0$ y que $\mathbf{G}^{-1}$ coincide con el operador de diferencias finitas hacia atrás, estableciendo la cota de error $\mathcal{O}(h) + \mathcal{O}(\epsilon/h)$.
 - Se implementó una biblioteca limpia en Python (`src/inverse_integral.py` para 1D y `src/deconvolution_2d.py` para 2D) junto con una suite de 8 pruebas unitarias (`tests/test_inverse_integral.py` y `tests/test_deconvolution_2d.py`, todas aprobadas).
 - Se generaron datos sintéticos sin *crimen inverso* y se ejecutaron experimentos sistemáticos variando el tamaño de malla $N \in [10, 500]$ y el nivel de ruido $\sigma_\eta \in [10^{-4}, 10^{-2}]$.
-- Se redactó y compiló el informe formal en LaTeX (`informe/Informe_Proyecto_Numerico.pdf`) y el cuaderno Jupyter (`proyecto_problemas_inversos.ipynb`).
+- Se redactó y compiló el informe formal en LaTeX (`informe/Informe_Proyecto_Numerico.pdf`) y el cuaderno Jupyter (`notebooks/proyecto_problemas_inversos.ipynb`).
 
 ### Logros cuantitativos principales
 - **Confirmación de $\kappa_2(\mathbf{G}) \sim \mathcal{O}(1/h)$:** Para $N \in \{16, 32, 64, 128, 256, 512\}$, el número de condición creció linealmente: $20.92,\; 41.34,\; 82.10,\; 163.60,\; 326.58,\; 652.53$.
