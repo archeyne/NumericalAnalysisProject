@@ -14,10 +14,10 @@
 \newlabel{eq:volterra}{{4}{2}{}{equation.4}{}}
 \newlabel{eq:riemann}{{7}{2}{}{equation.7}{}}
 \newlabel{eq:sistema-discreto}{{8}{2}{}{equation.8}{}}
-\newlabel{eq:G-hT}{{10}{2}{}{equation.10}{}}
+\newlabel{eq:G-hT}{{10}{3}{}{equation.10}{}}
 \newlabel{eq:G-inversa}{{12}{3}{}{equation.12}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Cotas de error, cancelación sustractiva y mal condicionamiento}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Error de discretización (truncamiento).}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Error de discretización (truncamiento).}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Propagación del ruido y redondeo.}{4}{}\protected@file@percent }
 \newlabel{eq:ruido-dif}{{19}{4}{}{equation.19}{}}
 \newlabel{eq:cota-total}{{20}{4}{}{equation.20}{}}
@@ -56,15 +56,29 @@
 \newlabel{fig:m1}{{4}{8}{}{figure.4}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Selección de $\lambda ^*$ mediante el codo de la curva en L y el principio de discrepancia de Morozov.}}{8}{}\protected@file@percent }
 \newlabel{fig:lcurve}{{5}{8}{}{figure.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Recuperación de $m_2(x)$ (pico gaussiano + escalón) y sensibilidad del error relativo al nivel de ruido.}}{9}{}\protected@file@percent }
+\newlabel{fig:m2}{{6}{9}{}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Comparación cuantitativa de métodos para $N=100$ y $\sigma _\eta = 5\times 10^{-3}$ ($\delta = 0.0387$).}}{9}{}\protected@file@percent }
+\newlabel{tab:comparacion}{{1}{9}{}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Aplicación práctica: recuperación de imágenes mediante deconvolución 2D}{9}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Puente teórico: del modelo 1D al operador 2D de Kronecker}{9}{}\protected@file@percent }
+\newlabel{eq:deconv_mat}{{39}{9}{}{equation.39}{}}
+\newlabel{eq:deconv_kron}{{40}{9}{}{equation.40}{}}
+\newlabel{eq:svd_kron}{{41}{9}{}{equation.41}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Casos experimentales y prevención del crimen inverso}{10}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Espectros singulares 1D de $\mathbf  {T}_u$ y $\mathbf  {T}_v$ (izquierda), comportamiento no monótono de $\boldsymbol  {\Sigma }_v \otimes \boldsymbol  {\Sigma }_u$ (centro) y espectro ordenado de $\mathbf  {M}_K$ junto con los umbrales $\lambda ^*$ de Morozov (derecha).}}{11}{}\protected@file@percent }
+\newlabel{fig:deconv_espectro}{{7}{11}{}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Caso 1: fantoma geométrico con desenfoque por movimiento horizontal ($\sigma _\theta = 0.02$). La inversión directa amplifica el ruido, mientras Tikhonov y TSVD recuperan los bordes principales.}}{11}{}\protected@file@percent }
+\newlabel{fig:deconv_caso1}{{8}{11}{}{figure.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Caso 2: textura suave con desenfoque gaussiano 2D simétrico ($\sigma _\theta = 0.02$). La regularización evita la explosión espectral de la inversión directa.}}{12}{}\protected@file@percent }
+\newlabel{fig:deconv_caso2}{{9}{12}{}{figure.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Comparación cuantitativa en deconvolución 2D ($n=128$, $\sigma _\theta = 0.02$, $\delta \approx 2.56$).}}{12}{}\protected@file@percent }
+\newlabel{tab:deconv_comparacion}{{2}{12}{}{table.2}{}}
 \bibcite{ehrhardt2018}{1}
 \bibcite{kaipio2005}{2}
 \bibcite{groetsch2014}{3}
 \bibcite{wing1991}{4}
 \bibcite{cheney1991}{5}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Recuperación de $m_2(x)$ (pico gaussiano + escalón) y sensibilidad del error relativo al nivel de ruido.}}{9}{}\protected@file@percent }
-\newlabel{fig:m2}{{6}{9}{}{figure.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Comparación cuantitativa de métodos para $N=100$ y $\sigma _\eta = 5\times 10^{-3}$ ($\delta = 0.0387$).}}{9}{}\protected@file@percent }
-\newlabel{tab:comparacion}{{1}{9}{}{table.1}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Conclusiones}{9}{}\protected@file@percent }
 \bibcite{unal2024}{6}
-\gdef \@abspage@last{10}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Conclusiones}{13}{}\protected@file@percent }
+\gdef \@abspage@last{13}

@@ -2,7 +2,7 @@
 
 Proyecto final del curso de **Análisis Numérico** (Universidad Nacional de Colombia — Sede Bogotá).
 
-> **Resultado principal:** El informe final completo del proyecto se encuentra en [`informe/Informe_Proyecto_Numerico.pdf`](informe/Informe_Proyecto_Numerico.pdf) (10 páginas), donde se presentan el marco teórico, las demostraciones algebraicas y numéricas, las figuras experimentales y el análisis comparativo de resultados.
+> **Resultado principal:** El informe final completo del proyecto se encuentra en [`informe/Informe_Proyecto_Numerico.pdf`](informe/Informe_Proyecto_Numerico.pdf) (13 páginas), donde se presentan el marco teórico, las demostraciones algebraicas y numéricas, las figuras experimentales, la extensión a deconvolución de imágenes 2D y el análisis comparativo de resultados.
 
 **Integrantes:**
 - Alan Ryan Cheyne Gómez (`acheyne@unal.edu.co`)
@@ -35,17 +35,20 @@ ProyectoNumerico/
 │
 ├── informe/
 │   ├── Informe_Proyecto_Numerico.tex         # Fuente LaTeX del informe final
-│   └── Informe_Proyecto_Numerico.pdf         # Informe final compilado (10 páginas; resultado principal)
+│   └── Informe_Proyecto_Numerico.pdf         # Informe final compilado (13 páginas; resultado principal)
 │
 ├── proyecto_problemas_inversos.ipynb         # Cuaderno Jupyter interactivo (teoría + código + gráficas)
 │
 ├── src/
-│   ├── inverse_integral.py                   # Módulo principal: matrices, solvers directos, TSVD y Tikhonov
-│   ├── run_experiments.py                    # Script que ejecuta los 6 experimentos y genera figuras/métricas
+│   ├── inverse_integral.py                   # Módulo 1D: matrices, solvers directos, TSVD y Tikhonov
+│   ├── run_experiments.py                    # Script que ejecuta los experimentos 1D y genera figuras/métricas
+│   ├── deconvolution_2d.py                   # Módulo 2D: kernels separables, Kronecker SVD, Tikhonov y TSVD
+│   ├── run_deconvolution_experiments.py      # Script que ejecuta los 2 casos 2D y genera figuras/métricas
 │   └── build_notebook.py                     # Script generador del cuaderno Jupyter
 │
 ├── tests/
-│   └── test_inverse_integral.py              # Pruebas unitarias y de verificación numérica
+│   ├── test_inverse_integral.py              # Pruebas unitarias y de verificación numérica 1D
+│   └── test_deconvolution_2d.py              # Pruebas unitarias de deconvolución 2D y Kronecker SVD
 │
 ├── figures/
 │   ├── fig1_condicionamiento_espectro.png    # Crecimiento de kappa_2(G) ~ O(1/h) y espectro singular
@@ -53,10 +56,14 @@ ProyectoNumerico/
 │   ├── fig3_picard_y_filtros.png             # Condición discreta de Picard y factores de filtro
 │   ├── fig4_tsvd_y_tikhonov_m1.png           # Reconstrucciones de m1(x) y error puntual absoluto
 │   ├── fig5_curva_L_y_morozov.png            # Curva en L (codo) y principio de discrepancia de Morozov
-│   └── fig6_comparacion_m2_y_sensibilidad.png# Reconstrucción de m2(x) y sensibilidad al nivel de ruido
+│   ├── fig6_comparacion_m2_y_sensibilidad.png# Reconstrucción de m2(x) y sensibilidad al nivel de ruido
+│   ├── fig7_deconv_espectro_kronecker.png    # Espectros 1D y orden no monótono de Sigma_v kron Sigma_u
+│   ├── fig8_deconv_caso1_movimiento.png      # Caso 1 2D: fantoma geométrico + movimiento horizontal
+│   └── fig9_deconv_caso2_gaussiano.png       # Caso 2 2D: textura suave + desenfoque gaussiano 2D
 │
 ├── results/
-│   └── summary.json                          # Resultados cuantitativos completos de los experimentos
+│   ├── summary.json                          # Resultados cuantitativos completos de los experimentos 1D
+│   └── deconvolution_summary.json            # Resultados cuantitativos de los experimentos 2D
 │
 └── Material de referencia (grupo de investigación):
     ├── Introducci´on a problemas inversos.pdf
@@ -83,7 +90,7 @@ Para comprender el proyecto de principio a fin (contexto, fundamentación teóri
    - Leer `Propuesta_Proyecto_Numérico.pdf` para conocer el planteamiento original y las preguntas centrales.
    - Revisar `AsesoriaCarlos.txt` para entender las decisiones metodológicas (enfoque en álgebra lineal finita, demostración de $\det(\mathbf{G}) = h^N$, cotas de error de diferenciación/cuadratura y distinción entre $\mathbf{L}$ de $\mathbf{PA}=\mathbf{LU}$ y $\mathbf{L}$ de Tikhonov).
 2. **Informe completo (resultado principal):**
-   - Leer `informe/Informe_Proyecto_Numerico.pdf` (10 páginas). Presenta de forma autocontenida la introducción, las demostraciones teóricas, los métodos de regularización, todas las gráficas generadas y la tabla comparativa final.
+   - Leer `informe/Informe_Proyecto_Numerico.pdf` (13 páginas). Presenta de forma autocontenida la introducción, las demostraciones teóricas 1D, los métodos de regularización, la aplicación práctica en deconvolución 2D, todas las gráficas generadas y las tablas comparativas.
 3. **Exploración interactiva:**
    - Abrir `proyecto_problemas_inversos.ipynb` para ejecutar paso a paso los experimentos en Python y visualizar los resultados directamente.
 4. **Código fuente y reproducibilidad:**
@@ -98,7 +105,7 @@ Para comprender el proyecto de principio a fin (contexto, fundamentación teóri
 
 ### Trabajo realizado
 - Se demostró analíticamente que $\det(\mathbf{G}) = h^N \neq 0$ y que $\mathbf{G}^{-1}$ coincide con el operador de diferencias finitas hacia atrás, estableciendo la cota de error $\mathcal{O}(h) + \mathcal{O}(\epsilon/h)$.
-- Se implementó una biblioteca limpia en Python (`src/inverse_integral.py`) junto con una suite de 4 pruebas unitarias (`tests/test_inverse_integral.py`, todas aprobadas).
+- Se implementó una biblioteca limpia en Python (`src/inverse_integral.py` para 1D y `src/deconvolution_2d.py` para 2D) junto con una suite de 8 pruebas unitarias (`tests/test_inverse_integral.py` y `tests/test_deconvolution_2d.py`, todas aprobadas).
 - Se generaron datos sintéticos sin *crimen inverso* y se ejecutaron experimentos sistemáticos variando el tamaño de malla $N \in [10, 500]$ y el nivel de ruido $\sigma_\eta \in [10^{-4}, 10^{-2}]$.
 - Se redactó y compiló el informe formal en LaTeX (`informe/Informe_Proyecto_Numerico.pdf`) y el cuaderno Jupyter (`proyecto_problemas_inversos.ipynb`).
 
@@ -116,6 +123,10 @@ Para comprender el proyecto de principio a fin (contexto, fundamentación teóri
 | **Tikhonov $\mathbf{L}=\mathbf{D}_1$ (Curva en L)** | $\lambda^* = 5.58\times 10^{-4}$ | **7.07%** | **0.0559** | **18.80%** |
 | Tikhonov $\mathbf{L}=\mathbf{D}_1$ (Morozov) | $\lambda^* = 1.22\times 10^{-3}$ | 9.96% | 0.0787 | 19.57% |
 
+- **Extensión a deconvolución 2D ($n=128$, $\sigma_\theta = 0.02$, sin crimen inverso):**
+  - **Caso 1 (Fantoma geométrico + movimiento horizontal):** La inversión directa diverge ($297.54\%$), mientras Tikhonov ($\lambda^* = 1.66\times 10^{-1}$) logra **$16.92\%$** y TSVD ($p_u=128, p_v=21$) logra **$20.55\%$**.
+  - **Caso 2 (Textura suave + desenfoque gaussiano 2D):** La inversión directa explota ($4.06\times 10^5$ en error relativo), mientras Tikhonov ($\lambda^* = 1.77\times 10^{-1}$) logra **$6.50\%$** y TSVD ($p_u=6, p_v=6$) logra **$1.56\%$**.
+
 ---
 
 ## 5. Cómo reproducir el proyecto
@@ -126,8 +137,9 @@ Requisitos: Python 3.11+ con `numpy`, `scipy` y `matplotlib`.
 # 1. Ejecutar pruebas unitarias
 python -m unittest discover -s tests -v
 
-# 2. Reproducir experimentos, figuras y results/summary.json
+# 2. Reproducir experimentos, figuras y resultados JSON (1D y 2D)
 python src/run_experiments.py
+python src/run_deconvolution_experiments.py
 
 # 3. Regenerar el cuaderno Jupyter (opcional)
 python src/build_notebook.py

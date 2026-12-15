@@ -29,7 +29,7 @@ Jose Fernando Ruiz Saiz (\texttt{joruizsa@unal.edu.co}) \\[0.5em]
 \maketitle
 
 \begin{abstract}
-En este proyecto se estudia el problema inverso lineal $\mathbf{d} = \mathbf{G}\mathbf{m} + \boldsymbol{\eta}$ en dimensión finita y su conexión directa con la recuperación de una función $m(x)$ a partir de observaciones ruidosas de su integral $d(x) = \int_a^x m(z)\,dz$ (una ecuación integral de Volterra de primer tipo). Se demuestra algebraicamente que la discretización mediante sumas de Riemann produce una matriz $\mathbf{G} = h\mathbf{T}$ invertible ($\det(\mathbf{G}) = h^N \neq 0$) cuyo inverso explícito corresponde al operador de diferencias finitas hacia atrás. No obstante, al analizar las cotas de error de cuadratura y diferenciación junto con el espectro de valores singulares $\sigma_i$ y el número de condición $\kappa_2(\mathbf{G}) \sim \mathcal{O}(1/h)$, se explica por qué la inversión directa (ya sea mediante $\mathbf{G}^{-1}$ explícita o factorización $\mathbf{PA}=\mathbf{LU}$) amplifica el ruido de alta frecuencia en orden $\mathcal{O}(\epsilon/h)$ al refinar la malla. Para estabilizar el problema, se implementan y comparan la descomposición en valores singulares truncada (TSVD) y la regularización de Tikhonov con penalización de norma ($\mathbf{L}=\mathbf{I}$) y de suavidad ($\mathbf{L}=\mathbf{D}_1$), seleccionando los parámetros de regularización mediante el principio de discrepancia de Morozov y la curva en L. Los experimentos numéricos sobre funciones suaves y discontinuas confirman que la regularización recupera $m(x)$ con error acotado, destacando $\mathbf{L}=\mathbf{D}_1$ con error relativo de $7.07\%$ frente al $66.43\%$ de la inversión directa para $N=100$ y $\sigma_\eta = 5\times 10^{-3}$.
+En este proyecto se estudia el problema inverso lineal $\mathbf{d} = \mathbf{G}\mathbf{m} + \boldsymbol{\eta}$ en dimensión finita y su conexión directa con la recuperación de una función $m(x)$ a partir de observaciones ruidosas de su integral $d(x) = \int_a^x m(z)\,dz$ (una ecuación integral de Volterra de primer tipo). Se demuestra algebraicamente que la discretización mediante sumas de Riemann produce una matriz $\mathbf{G} = h\mathbf{T}$ invertible ($\det(\mathbf{G}) = h^N \neq 0$) cuyo inverso explícito corresponde al operador de diferencias finitas hacia atrás. No obstante, al analizar las cotas de error de cuadratura y diferenciación junto con el espectro de valores singulares $\sigma_i$ y el número de condición $\kappa_2(\mathbf{G}) \sim \mathcal{O}(1/h)$, se explica por qué la inversión directa (ya sea mediante $\mathbf{G}^{-1}$ explícita o factorización $\mathbf{PA}=\mathbf{LU}$) amplifica el ruido de alta frecuencia en orden $\mathcal{O}(\epsilon/h)$ al refinar la malla. Para estabilizar el problema, se implementan y comparan la descomposición en valores singulares truncada (TSVD) y la regularización de Tikhonov con penalización de norma ($\mathbf{L}=\mathbf{I}$) y de suavidad ($\mathbf{L}=\mathbf{D}_1$), seleccionando los parámetros de regularización mediante el principio de discrepancia de Morozov y la curva en L. Los experimentos numéricos sobre funciones suaves y discontinuas confirman que la regularización recupera $m(x)$ con error acotado, destacando $\mathbf{L}=\mathbf{D}_1$ con error relativo de $7.07\%$ frente al $66.43\%$ de la inversión directa para $N=100$ y $\sigma_\eta = 5\times 10^{-3}$. Finalmente, se extiende el mismo marco teórico a la recuperación de imágenes mediante deconvolución 2D con kernels separables ($\operatorname{vec}(\mathbf{Y}) = (\mathbf{T}_v \otimes \mathbf{T}_u)\operatorname{vec}(\mathbf{X}) + \boldsymbol{\theta}$), verificando que Tikhonov y TSVD estabilizan reconstrucciones sobre fantomas geométricos y texturas suaves donde la inversión directa diverge severamente.
 \end{abstract}
 
 \section{Introducción y motivación}
@@ -47,7 +47,7 @@ Un caso canónico que permite estudiar este fenómeno con total transparencia de
     d(x) = \int_a^x m(z)\,dz, \qquad x \in [a, b],
     \label{eq:volterra}
 \end{equation}
-la cual constituye una ecuación integral de Volterra de primer tipo con núcleo $k(x,z) = 1$ para $z \le x$ y $0$ en otro caso~\cite{wing1991,kaipio2005}. Analíticamente, la solución exacta es $m(x) = d'(x)$, pero la diferenciación numérica de datos ruidosos es intrínsecamente inestable. En este trabajo se responde a la pregunta central: \emph{¿por qué un sistema algebraicamente invertible ($\det\mathbf{G} = h^N \neq 0$) no puede resolverse de forma confiable por inversión directa, y cómo se estabiliza mediante métodos de regularización?}
+la cual constituye una ecuación integral de Volterra de primer tipo con núcleo $k(x,z) = 1$ para $z \le x$ y $0$ en otro caso~\cite{wing1991,kaipio2005}. Analíticamente, la solución exacta es $m(x) = d'(x)$, pero la diferenciación numérica de datos ruidosos es intrínsecamente inestable. En este trabajo se responde a la pregunta central: \emph{¿por qué un sistema algebraicamente invertible ($\det\mathbf{G} = h^N \neq 0$) no puede resolverse de forma confiable por inversión directa, y cómo se estabiliza mediante métodos de regularización?} Adicionalmente, como aplicación práctica, se extiende este mismo marco algebraico y espectral a la deconvolución de imágenes en 2D con kernels separables mediante el producto de Kronecker, comprobando que los mismos mecanismos de amplificación de ruido y las mismas estrategias de regularización (Tikhonov y TSVD) rigen la reconstrucción en dimensión superior.
 
 \section{Marco teórico y análisis numérico}
 
@@ -425,11 +425,107 @@ Tikhonov $\mathbf{L}=\mathbf{D}_1$ (Morozov) & $\lambda^* = 1.22\times 10^{-3}$ 
 \end{table}
 
 \FloatBarrier
+\section{Aplicación práctica: recuperación de imágenes mediante deconvolución 2D}
+
+Para demostrar cómo la teoría y los métodos de regularización desarrollados en 1D escalan a un problema real de mayor dimensión, se aborda la recuperación de una imagen $\mathbf{X} \in \mathbb{R}^{n \times n}$ degradada por un operador de desenfoque lineal y ruido aditivo.
+
+\subsection{Puente teórico: del modelo 1D al operador 2D de Kronecker}
+Cuando el núcleo de desenfoque $K \in \mathbb{R}^{m_u \times m_v}$ es \emph{separable}, es decir, $K = \mathbf{u}\mathbf{v}^T$ con $\mathbf{u} \in \mathbb{R}^{m_u}$ y $\mathbf{v} \in \mathbb{R}^{m_v}$, la convolución 2D truncada con condiciones de frontera cero se expresa matricialmente como
+\begin{equation}
+    \mathbf{Y} = \mathbf{T}_u \mathbf{X} \mathbf{T}_v^T + \boldsymbol{\Theta},
+    \label{eq:deconv_mat}
+\end{equation}
+donde $\mathbf{T}_u, \mathbf{T}_v \in \mathbb{R}^{n \times n}$ son matrices de convolución 1D truncadas asociadas a $\mathbf{u}$ y $\mathbf{v}$, y $\boldsymbol{\Theta}$ representa el ruido de medición. Aplicando el operador de vectorización por columnas $\operatorname{vec}(\cdot)$ y la identidad $(\mathbf{A} \otimes \mathbf{B})\operatorname{vec}(\mathbf{X}) = \operatorname{vec}(\mathbf{B}\mathbf{X}\mathbf{A}^T)$, la ecuación~\eqref{eq:deconv_mat} toma exactamente la forma del modelo lineal~\eqref{eq:modelo_lineal}:
+\begin{equation}
+    \operatorname{vec}(\mathbf{Y}) = \mathbf{M}_K \operatorname{vec}(\mathbf{X}) + \boldsymbol{\theta},
+    \qquad
+    \mathbf{M}_K = \mathbf{T}_v \otimes \mathbf{T}_u \in \mathbb{R}^{n^2 \times n^2}.
+    \label{eq:deconv_kron}
+\end{equation}
+Así, $\mathbf{M}_K$ desempeña en 2D el mismo papel que $\mathbf{G}$ en 1D. Más aún, gracias a la propiedad mixta del producto de Kronecker, si $\mathbf{T}_u = \mathbf{U}_u \boldsymbol{\Sigma}_u \mathbf{V}_u^T$ y $\mathbf{T}_v = \mathbf{U}_v \boldsymbol{\Sigma}_v \mathbf{V}_v^T$ son las SVD unidimensionales de tamaño $n \times n$, la SVD de $\mathbf{M}_K$ (de tamaño $n^2 \times n^2$) se obtiene sin ensamblar la matriz completa:
+\begin{equation}
+    \mathbf{M}_K = (\mathbf{U}_v \otimes \mathbf{U}_u)(\boldsymbol{\Sigma}_v \otimes \boldsymbol{\Sigma}_u)(\mathbf{V}_v \otimes \mathbf{V}_u)^T,
+    \label{eq:svd_kron}
+\end{equation}
+con valores singulares $\sigma_{ij} = \sigma_{u,i}\,\sigma_{v,j}$.
+
+A partir de~\eqref{eq:svd_kron} se trasladan directamente los fenómenos analizados en el caso 1D:
+\begin{enumerate}
+    \item \textbf{Fallo de la inversión directa:} En ausencia de regularización, la pseudoinversa matricial $\mathbf{X}^{\text{naive}} = (\mathbf{V}_u \boldsymbol{\Sigma}_u^\dagger \mathbf{U}_u^T)\mathbf{Y}(\mathbf{U}_v \boldsymbol{\Sigma}_v^\dagger \mathbf{V}_v^T)$ divide los coeficientes espectrales $\hat{Y}_{ij} = (\mathbf{U}_u^T \mathbf{Y} \mathbf{U}_v)_{ij}$ por $\sigma_{ij} = \sigma_{u,i}\sigma_{v,j}$. Como $\sigma_{ij}$ combina el decaimiento de ambas direcciones, los modos de alta frecuencia sufren una amplificación severa del ruido $\boldsymbol{\theta}$ análoga al término $\mathcal{O}(\epsilon/h)$ del caso 1D.
+    \item \textbf{Ordenamiento de Kronecker y TSVD:} Aunque $\boldsymbol{\Sigma}_u$ y $\boldsymbol{\Sigma}_v$ están ordenadas de forma descendente, su producto de Kronecker $\boldsymbol{\Sigma}_v \otimes \boldsymbol{\Sigma}_u$ \emph{no} es monótono decreciente (Figura~\ref{fig:deconv_espectro}, centro). Por ello, un truncamiento ingenuo sobre los primeros $p$ índices de $\operatorname{vec}(\cdot)$ mezclaría modos útiles con modos nulos. En su lugar, la TSVD 2D trunca por pares $(p_u, p_v)$ aplicando el filtro duro $f_{ij} = 1$ si $i \le p_u$ y $j \le p_v$, y $0$ en otro caso, seleccionados mediante un umbral espectral común $\sigma_{u,i}, \sigma_{v,j} \ge c$ ajustado por el principio de discrepancia de Morozov.
+    \item \textbf{Regularización de Tikhonov 2D:} Con $\mathbf{L}=\mathbf{I}$, el problema $\min_{\mathbf{x}} \{\|\mathbf{M}_K \mathbf{x} - \mathbf{y}\|_2^2 + \lambda^2 \|\mathbf{x}\|_2^2\}$ se diagonaliza en la base de Kronecker mediante los mismos factores de filtro suaves~\eqref{eq:filtro-tikhonov}:
+    \begin{equation}
+        f_{ij} = \frac{\sigma_{ij}^2}{\sigma_{ij}^2 + \lambda^2},
+        \qquad
+        \mathbf{X}_\lambda = \mathbf{V}_u \hat{\mathbf{X}}_\lambda \mathbf{V}_v^T,
+        \quad
+        (\hat{\mathbf{X}}_\lambda)_{ij} = \frac{\sigma_{ij}}{\sigma_{ij}^2 + \lambda^2} \hat{Y}_{ij},
+    \end{equation}
+    eligiendo $\lambda^*$ igualmente mediante el principio de discrepancia de Morozov ($\|\mathbf{T}_u \mathbf{X}_\lambda \mathbf{T}_v^T - \mathbf{Y}\|_F = \tau\delta$, $\tau=1.05$).
+\end{enumerate}
+
+\subsection{Casos experimentales y prevención del crimen inverso}
+Se evaluaron dos escenarios de tamaño $n \times n = 128 \times 128$ (dimensión vectorizada $n^2 = 16\,384$). Para evitar el \emph{crimen inverso}, las observaciones limpias $\mathbf{Y}_{\text{limpio}}$ se simularon aplicando la convolución física sobre una malla $2\times$ más fina ($256 \times 256$) y submuestreando por promedio de bloques $2\times 2$ antes de sumar ruido gaussiano aditivo $\boldsymbol{\theta} \sim \mathcal{N}(\mathbf{0}, \sigma_\theta^2 \mathbf{I})$ con $\sigma_\theta = 0.02$:
+\begin{itemize}
+    \item \textbf{Caso 1 (fantoma geométrico + desenfoque por movimiento horizontal):} Imagen sintética con bordes definidos y discontinuidades (análogo 2D de $m_2$), degradada por un núcleo separable asimétrico con suavizado vertical leve ($\mathbf{u}$ gaussiano de longitud $3$, $\sigma=0.55$, $\kappa_2(\mathbf{T}_u)=2.24$) y movimiento uniforme horizontal dominante ($\mathbf{v}$ de longitud $13$, $\kappa_2(\mathbf{T}_v) \approx 1.19\times 10^{17}$).
+    \item \textbf{Caso 2 (textura suave + desenfoque gaussiano 2D):} Superposición suave multi-frecuencia con envolvente senoidal (análogo 2D de $m_1$), degradada por un núcleo gaussiano simétrico $11\times 11$ ($\sigma_u=\sigma_v=1.8$, $\kappa_2(\mathbf{T}_u)=\kappa_2(\mathbf{T}_v)=1.81\times 10^4$).
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\textwidth]{../figures/fig7_deconv_espectro_kronecker.png}
+    \caption{Espectros singulares 1D de $\mathbf{T}_u$ y $\mathbf{T}_v$ (izquierda), comportamiento no monótono de $\boldsymbol{\Sigma}_v \otimes \boldsymbol{\Sigma}_u$ (centro) y espectro ordenado de $\mathbf{M}_K$ junto con los umbrales $\lambda^*$ de Morozov (derecha).}
+    \label{fig:deconv_espectro}
+\end{figure}
+
+Las Figuras~\ref{fig:deconv_caso1} y~\ref{fig:deconv_caso2} muestran las reconstrucciones obtenidas y el Cuadro~\ref{tab:deconv_comparacion} resume las métricas $E_{\text{rel}, L_2}$ y $E_{\text{RMS}}$. Sin ruido ($\sigma_\theta=0$), la inversión directa obtiene errores moderados ($20.20\%$ en el Caso~1 por el desajuste de frontera/submuestreo y $0.25\%$ en el Caso~2). En presencia de ruido ($\sigma_\theta = 0.02$), la inversión directa colapsa por completo ($297.54\%$ en el Caso~1 y $4.06\times 10^5$ en error relativo en el Caso~2) debido a la división por $\sigma_{ij} \ll 1$. En contraste, Tikhonov ($\lambda^*=0.166$ y $0.177$) y TSVD estabilizan la recuperación: en el Caso~1, Tikhonov alcanza $16.92\%$ y TSVD conserva todos los modos verticales ($p_u=128$) mientras trunca solo la dirección del movimiento ($p_v=21$, $20.55\%$); en el Caso~2, al tratarse de una textura suave de baja frecuencia, TSVD ($p_u=p_v=6$) logra un error relativo de apenas $1.56\%$ frente al $6.50\%$ de Tikhonov.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../figures/fig8_deconv_caso1_movimiento.png}
+    \caption{Caso 1: fantoma geométrico con desenfoque por movimiento horizontal ($\sigma_\theta = 0.02$). La inversión directa amplifica el ruido, mientras Tikhonov y TSVD recuperan los bordes principales.}
+    \label{fig:deconv_caso1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{../figures/fig9_deconv_caso2_gaussiano.png}
+    \caption{Caso 2: textura suave con desenfoque gaussiano 2D simétrico ($\sigma_\theta = 0.02$). La regularización evita la explosión espectral de la inversión directa.}
+    \label{fig:deconv_caso2}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparación cuantitativa en deconvolución 2D ($n=128$, $\sigma_\theta = 0.02$, $\delta \approx 2.56$).}
+\label{tab:deconv_comparacion}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccc}
+\hline
+\textbf{Caso} & \textbf{Método (escenario)} & \textbf{Parámetro} & \textbf{Error rel. $L_2$} & \textbf{Error RMS} \\
+\hline
+Caso 1 (movimiento) & Inversión directa (sin ruido) & --- & $0.2020$ & $0.0792$ \\
+Caso 1 (movimiento) & Tikhonov $\mathbf{L}=\mathbf{I}$ (sin ruido) & $\lambda = 1.00\times 10^{-2}$ & $0.1298$ & $0.0509$ \\
+Caso 1 (movimiento) & Inversión directa (con ruido) & --- & $2.9754$ & $1.1665$ \\
+Caso 1 (movimiento) & Tikhonov $\mathbf{L}=\mathbf{I}$ (Morozov) & $\lambda^* = 1.66\times 10^{-1}$ & $\mathbf{0.1692}$ & $\mathbf{0.0664}$ \\
+Caso 1 (movimiento) & TSVD (Morozov) & $p_u=128,\, p_v=21$ & $0.2055$ & $0.0806$ \\
+\hline
+Caso 2 (gaussiano) & Inversión directa (sin ruido) & --- & $0.0025$ & $0.0007$ \\
+Caso 2 (gaussiano) & Tikhonov $\mathbf{L}=\mathbf{I}$ (sin ruido) & $\lambda = 1.00\times 10^{-2}$ & $0.0003$ & $0.0001$ \\
+Caso 2 (gaussiano) & Inversión directa (con ruido) & --- & $4.06\times 10^{5}$ & $1.22\times 10^{5}$ \\
+Caso 2 (gaussiano) & Tikhonov $\mathbf{L}=\mathbf{I}$ (Morozov) & $\lambda^* = 1.77\times 10^{-1}$ & $0.0650$ & $0.0195$ \\
+Caso 2 (gaussiano) & TSVD (Morozov) & $p_u=6,\, p_v=6$ & $\mathbf{0.0156}$ & $\mathbf{0.0047}$ \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\FloatBarrier
 \section{Conclusiones}
 \begin{enumerate}
     \item Aunque la matriz de integración $\mathbf{G} = h\mathbf{T}$ es algebraicamente invertible ($\det\mathbf{G} = h^N \neq 0$), su número de condición crece linealmente con $N = 1/h$ y su inversa exacta corresponde a diferencias finitas hacia atrás, lo que propaga el ruido como $\mathcal{O}(\epsilon/h)$ e invalida la inversión directa al refinar la malla.
     \item La descomposición en valores singulares revela el mecanismo de inestabilidad: los modos de alta frecuencia tienen $\sigma_i \to 0$ y amplifican el ruido cuando $|\mathbf{u}_i^T \boldsymbol{\eta}| \gtrsim \sigma_i$ (violación de la condición discreta de Picard).
     \item Tanto TSVD como Tikhonov estabilizan el problema inverso reduciendo el error relativo de $66.43\%$ a valores entre $7\%$ y $18\%$ en $m_1$, y de $122.13\%$ a $\sim 19\%$ en $m_2$. En particular, Tikhonov con $\mathbf{L}=\mathbf{D}_1$ logra la mejor reconstrucción al penalizar la rugosidad de la solución.
+    \item La extensión a deconvolución de imágenes 2D mediante kernels separables y producto de Kronecker ($\mathbf{M}_K = \mathbf{T}_v \otimes \mathbf{T}_u$) confirma que los mismos principios espectrales rigen el problema bidimensional: la inversión directa diverge ante ruido ($\sigma_\theta=0.02$), mientras que Tikhonov y TSVD por pares $(p_u, p_v)$ recuperan la imagen con errores relativos de $16.92\%$ en desenfoque por movimiento y $1.56\%$ en desenfoque gaussiano.
 \end{enumerate}
 
 \begin{thebibliography}{9}

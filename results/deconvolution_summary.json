@@ -1,0 +1,87 @@
+{
+  "n": 128,
+  "case1_motion": {
+    "name": "Caso 1: Fantoma geométrico + desenfoque por movimiento",
+    "noise_std": 0.02,
+    "delta": 2.5682204058180016,
+    "cond_Tu": 2.240844082261899,
+    "cond_Tv": 1.1928455545024088e+17,
+    "direct_clean": {
+      "param": "—",
+      "rel_error": 0.20200234242104284,
+      "rms_error": 0.07919777510515873,
+      "residual_norm": 0.023388108950167574,
+      "solution_norm": 51.39964174913505
+    },
+    "tikh_clean": {
+      "param": "lam=1.00e-02",
+      "rel_error": 0.1297562477908856,
+      "rms_error": 0.0508727077511419,
+      "residual_norm": 0.05242947908940428,
+      "solution_norm": 50.722789105528314
+    },
+    "direct_noisy": {
+      "param": "—",
+      "rel_error": 2.9753866727457514,
+      "rms_error": 1.166540950638289,
+      "residual_norm": 0.31213370304476024,
+      "solution_norm": 157.63236404049593
+    },
+    "tikh_noisy": {
+      "param": "lam=1.66e-01",
+      "rel_error": 0.16924041650947347,
+      "rms_error": 0.06635301494416936,
+      "residual_norm": 2.696631426135706,
+      "solution_norm": 48.20328106469229
+    },
+    "tsvd_noisy": {
+      "param": "p_u=128, p_v=21",
+      "rel_error": 0.205498557828205,
+      "rms_error": 0.08056851406895985,
+      "residual_norm": 2.6769383832457523,
+      "solution_norm": 49.75897402597982
+    }
+  },
+  "case2_gaussian": {
+    "name": "Caso 2: Textura suave + desenfoque gaussiano 2D",
+    "noise_std": 0.02,
+    "delta": 2.5502219111608353,
+    "cond_Tu": 18084.78546363241,
+    "cond_Tv": 18084.78546363241,
+    "direct_clean": {
+      "param": "—",
+      "rel_error": 0.0024961086576273817,
+      "rms_error": 0.0007485990378433996,
+      "residual_norm": 7.289546809555468e-14,
+      "solution_norm": 38.389787934655246
+    },
+    "tikh_clean": {
+      "param": "lam=1.00e-02",
+      "rel_error": 0.00028101849442982094,
+      "rms_error": 8.427925359079808e-05,
+      "residual_norm": 0.003855733051702123,
+      "solution_norm": 38.385793899416264
+    },
+    "direct_noisy": {
+      "param": "—",
+      "rel_error": 405539.48280458245,
+      "rms_error": 121623.89874629393,
+      "residual_norm": 2.494319823834215e-10,
+      "solution_norm": 15567859.039572975
+    },
+    "tikh_noisy": {
+      "param": "lam=1.77e-01",
+      "rel_error": 0.06497597818884401,
+      "rms_error": 0.019486713691917915,
+      "residual_norm": 2.677732989740851,
+      "solution_norm": 37.28020369324141
+    },
+    "tsvd_noisy": {
+      "param": "p_u=6, p_v=6",
+      "rel_error": 0.015564186265848405,
+      "rms_error": 0.004667799547838786,
+      "residual_norm": 2.5934442271007865,
+      "solution_norm": 38.39003613097558
+    }
+  }
+}
