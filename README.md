@@ -2,6 +2,8 @@
 
 Proyecto final del curso de **Análisis Numérico** (Universidad Nacional de Colombia — Sede Bogotá).
 
+> **Resultado principal:** El informe final completo del proyecto se encuentra en [`informe/Informe_Proyecto_Numerico.pdf`](informe/Informe_Proyecto_Numerico.pdf) (10 páginas), donde se presentan el marco teórico, las demostraciones algebraicas y numéricas, las figuras experimentales y el análisis comparativo de resultados.
+
 **Integrantes:**
 - Alan Ryan Cheyne Gómez (`acheyne@unal.edu.co`)
 - Ana María Escobar Roa (`anescobarr@unal.edu.co`)
@@ -33,7 +35,7 @@ ProyectoNumerico/
 │
 ├── informe/
 │   ├── Informe_Proyecto_Numerico.tex         # Fuente LaTeX del informe final
-│   └── Informe_Proyecto_Numerico.pdf         # Informe final compilado (7 páginas)
+│   └── Informe_Proyecto_Numerico.pdf         # Informe final compilado (10 páginas; resultado principal)
 │
 ├── proyecto_problemas_inversos.ipynb         # Cuaderno Jupyter interactivo (teoría + código + gráficas)
 │
@@ -80,8 +82,8 @@ Para comprender el proyecto de principio a fin (contexto, fundamentación teóri
 1. **Contexto inicial:**
    - Leer `Propuesta_Proyecto_Numérico.pdf` para conocer el planteamiento original y las preguntas centrales.
    - Revisar `AsesoriaCarlos.txt` para entender las decisiones metodológicas (enfoque en álgebra lineal finita, demostración de $\det(\mathbf{G}) = h^N$, cotas de error de diferenciación/cuadratura y distinción entre $\mathbf{L}$ de $\mathbf{PA}=\mathbf{LU}$ y $\mathbf{L}$ de Tikhonov).
-2. **Informe completo (lectura principal):**
-   - Leer `informe/Informe_Proyecto_Numerico.pdf` (7 páginas). Presenta de forma autocontenida la introducción, las demostraciones teóricas, los métodos de regularización, todas las gráficas generadas y la tabla comparativa final.
+2. **Informe completo (resultado principal):**
+   - Leer `informe/Informe_Proyecto_Numerico.pdf` (10 páginas). Presenta de forma autocontenida la introducción, las demostraciones teóricas, los métodos de regularización, todas las gráficas generadas y la tabla comparativa final.
 3. **Exploración interactiva:**
    - Abrir `proyecto_problemas_inversos.ipynb` para ejecutar paso a paso los experimentos en Python y visualizar los resultados directamente.
 4. **Código fuente y reproducibilidad:**
@@ -96,18 +98,23 @@ Para comprender el proyecto de principio a fin (contexto, fundamentación teóri
 
 ### Trabajo realizado
 - Se demostró analíticamente que $\det(\mathbf{G}) = h^N \neq 0$ y que $\mathbf{G}^{-1}$ coincide con el operador de diferencias finitas hacia atrás, estableciendo la cota de error $\mathcal{O}(h) + \mathcal{O}(\epsilon/h)$.
-- Se implementó una biblioteca limpia en Python (`src/inverse_integral.py`) junto con una suite de 4 pruebas unitarias (`tests/test_inverse_integral.py`, todas aprobadas en `0.186s`).
+- Se implementó una biblioteca limpia en Python (`src/inverse_integral.py`) junto con una suite de 4 pruebas unitarias (`tests/test_inverse_integral.py`, todas aprobadas).
 - Se generaron datos sintéticos sin *crimen inverso* y se ejecutaron experimentos sistemáticos variando el tamaño de malla $N \in [10, 500]$ y el nivel de ruido $\sigma_\eta \in [10^{-4}, 10^{-2}]$.
 - Se redactó y compiló el informe formal en LaTeX (`informe/Informe_Proyecto_Numerico.pdf`) y el cuaderno Jupyter (`proyecto_problemas_inversos.ipynb`).
 
 ### Logros cuantitativos principales
 - **Confirmación de $\kappa_2(\mathbf{G}) \sim \mathcal{O}(1/h)$:** Para $N \in \{16, 32, 64, 128, 256, 512\}$, el número de condición creció linealmente: $20.92,\; 41.34,\; 82.10,\; 163.60,\; 326.58,\; 652.53$.
 - **Demostración del fallo de la inversión directa:** Con $\sigma_\eta = 5\times 10^{-3}$, al refinar la malla el error relativo $L_2$ de la inversión directa crece de $25.59\%$ ($N=20$) a $66.43\%$ ($N=100$) y $406.51\%$ ($N=500$).
-- **Recuperación estable mediante regularización ($N=100$, $\sigma_\eta = 5\times 10^{-3}$):**
-  - **Inversión directa ($\mathbf{PA}=\mathbf{LU}$):** error relativo $66.43\%$ en $m_1$ y $122.13\%$ en $m_2$.
-  - **TSVD (Morozov):** reduce el error a $10.09\%$ en $m_1$ ($k^*=12$) y $20.84\%$ en $m_2$ ($k^*=6$).
-  - **Tikhonov $\mathbf{L}=\mathbf{I}$ (Morozov):** reduce el error a $11.49\%$ en $m_1$ y $19.39\%$ en $m_2$.
-  - **Tikhonov $\mathbf{L}=\mathbf{D}_1$ (Curva en L):** logra la mejor reconstrucción al preservar la suavidad, con error relativo de **$7.07\%$** en $m_1$ y **$18.80\%$** en $m_2$.
+- **Recuperación estable mediante regularización ($N=100$, $\sigma_\eta = 5\times 10^{-3}$, $\delta = 0.0387$):**
+
+| Método | Parámetro | Error rel. $L_2$ ($m_1$) | Error RMS ($m_1$) | Error rel. $L_2$ ($m_2$) |
+| :--- | :---: | :---: | :---: | :---: |
+| Inversión directa ($\mathbf{PA}=\mathbf{LU}$) | — | 66.43% | 0.5252 | 122.13% |
+| TSVD (Morozov) | $k^* = 12$ ($m_1$), $6$ ($m_2$) | 10.09% | 0.0798 | 20.84% |
+| Tikhonov $\mathbf{L}=\mathbf{I}$ (Curva en L) | $\lambda^* = 1.16\times 10^{-2}$ | 18.39% | 0.1454 | 26.93% |
+| Tikhonov $\mathbf{L}=\mathbf{I}$ (Morozov) | $\lambda^* = 2.13\times 10^{-2}$ | 11.49% | 0.0909 | 19.39% |
+| **Tikhonov $\mathbf{L}=\mathbf{D}_1$ (Curva en L)** | $\lambda^* = 5.58\times 10^{-4}$ | **7.07%** | **0.0559** | **18.80%** |
+| Tikhonov $\mathbf{L}=\mathbf{D}_1$ (Morozov) | $\lambda^* = 1.22\times 10^{-3}$ | 9.96% | 0.0787 | 19.57% |
 
 ---
 
