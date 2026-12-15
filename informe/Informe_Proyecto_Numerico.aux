@@ -7,42 +7,64 @@
 \newlabel{eq:modelo_lineal}{{1}{1}{}{equation.1}{}}
 \citation{wing1991}
 \citation{kaipio2005}
-\citation{cheney1991}
 \newlabel{eq:volterra}{{2}{2}{}{equation.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {2}Marco teórico y análisis numérico}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Discretización, invertibilidad y operador inverso}{2}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Cotas de error, cancelación sustractiva y mal condicionamiento}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Modelo directo, discretización e invertibilidad}{2}{}\protected@file@percent }
+\newlabel{eq:modelo-directo}{{3}{2}{}{equation.3}{}}
+\newlabel{eq:volterra}{{4}{2}{}{equation.4}{}}
+\newlabel{eq:riemann}{{7}{2}{}{equation.7}{}}
+\newlabel{eq:sistema-discreto}{{8}{2}{}{equation.8}{}}
+\newlabel{eq:G-hT}{{10}{2}{}{equation.10}{}}
+\newlabel{eq:G-inversa}{{12}{3}{}{equation.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Cotas de error, cancelación sustractiva y mal condicionamiento}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Error de discretización (truncamiento).}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Propagación del ruido y redondeo.}{4}{}\protected@file@percent }
+\newlabel{eq:ruido-dif}{{19}{4}{}{equation.19}{}}
+\newlabel{eq:cota-total}{{20}{4}{}{equation.20}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}SVD, número de condición y condición discreta de Picard}{4}{}\protected@file@percent }
+\newlabel{eq:svd-ruido}{{22}{4}{}{equation.22}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}SVD truncada (TSVD)}{5}{}\protected@file@percent }
+\newlabel{eq:tsvd}{{27}{5}{}{equation.27}{}}
+\newlabel{eq:morozov-k}{{29}{5}{}{equation.29}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Regularización de Tikhonov}{5}{}\protected@file@percent }
+\newlabel{eq:tikhonov}{{30}{5}{}{equation.30}{}}
+\newlabel{eq:normales}{{31}{5}{}{equation.31}{}}
+\newlabel{eq:sistema-aumentado}{{32}{5}{}{equation.32}{}}
+\@writefile{toc}{\contentsline {paragraph}{$L=I$ (orden cero).}{5}{}\protected@file@percent }
+\newlabel{eq:filtro-tikhonov}{{33}{5}{}{equation.33}{}}
+\@writefile{toc}{\contentsline {paragraph}{$L=D_1$ (primer orden).}{5}{}\protected@file@percent }
+\newlabel{eq:D1}{{34}{5}{}{equation.34}{}}
 \citation{kaipio2005}
-\citation{ehrhardt2018}
-\newlabel{eq:cota_error}{{7}{3}{}{equation.7}{}}
-\newlabel{eq:amplificacion_svd}{{8}{3}{}{equation.8}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Métodos de regularización}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.3.1}SVD truncada (TSVD)}{3}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsubsection}{\numberline {2.3.2}Regularización de Tikhonov}{3}{}\protected@file@percent }
-\citation{kaipio2005}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Experimentos numéricos y resultados}{4}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Condicionamiento y espectro singular}{4}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Crecimiento de $\kappa _2(\mathbf  {G}) \sim \mathcal  {O}(1/h)$ y espectro de valores singulares $\sigma _i$ al refinar la malla.}}{4}{}\protected@file@percent }
-\newlabel{fig:cond}{{1}{4}{}{figure.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Fallo de la inversión directa y gráfica de Picard}{4}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Fallo de la inversión directa por amplificación de ruido y competencia $\mathcal  {O}(h) + \mathcal  {O}(\epsilon /h)$.}}{5}{}\protected@file@percent }
-\newlabel{fig:directo}{{2}{5}{}{figure.2}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Gráfica de Picard discreta y comparación entre factores de filtro de Tikhonov y TSVD.}}{5}{}\protected@file@percent }
-\newlabel{fig:picard}{{3}{5}{}{figure.3}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Comparación de métodos regularizados}{5}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Conclusiones}{5}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Recuperación de $m_1(x)$ mediante TSVD y Tikhonov ($\mathbf  {L}=\mathbf  {I}$ y $\mathbf  {L}=\mathbf  {D}_1$) para $N=100, \sigma _\eta =5\times 10^{-3}$.}}{6}{}\protected@file@percent }
-\newlabel{fig:m1}{{4}{6}{}{figure.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Selección de $\lambda ^*$ mediante el codo de la curva en L y el principio de discrepancia de Morozov.}}{6}{}\protected@file@percent }
-\newlabel{fig:lcurve}{{5}{6}{}{figure.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Recuperación de $m_2(x)$ (pico gaussiano + escalón) y sensibilidad del error relativo al nivel de ruido.}}{6}{}\protected@file@percent }
-\newlabel{fig:m2}{{6}{6}{}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Selección de parámetros: Morozov y curva en $L$}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Principio de discrepancia de Morozov.}{6}{}\protected@file@percent }
+\newlabel{eq:morozov-lambda}{{35}{6}{}{equation.35}{}}
+\@writefile{toc}{\contentsline {paragraph}{Curva en $L$.}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.7}Métricas de error}{6}{}\protected@file@percent }
+\newlabel{eq:error-rel}{{37}{6}{}{equation.37}{}}
+\newlabel{eq:error-rms}{{38}{6}{}{equation.38}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Experimentos numéricos y resultados}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Condicionamiento y espectro singular}{6}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Crecimiento de $\kappa _2(\mathbf  {G}) \sim \mathcal  {O}(1/h)$ y espectro de valores singulares $\sigma _i$ al refinar la malla.}}{7}{}\protected@file@percent }
+\newlabel{fig:cond}{{1}{7}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Fallo de la inversión directa y gráfica de Picard}{7}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Fallo de la inversión directa por amplificación de ruido y competencia $\mathcal  {O}(h) + \mathcal  {O}(\epsilon /h)$.}}{7}{}\protected@file@percent }
+\newlabel{fig:directo}{{2}{7}{}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Comparación de métodos regularizados}{7}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Gráfica de Picard discreta y comparación entre factores de filtro de Tikhonov y TSVD.}}{8}{}\protected@file@percent }
+\newlabel{fig:picard}{{3}{8}{}{figure.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Recuperación de $m_1(x)$ mediante TSVD y Tikhonov ($\mathbf  {L}=\mathbf  {I}$ y $\mathbf  {L}=\mathbf  {D}_1$) para $N=100, \sigma _\eta =5\times 10^{-3}$.}}{8}{}\protected@file@percent }
+\newlabel{fig:m1}{{4}{8}{}{figure.4}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Selección de $\lambda ^*$ mediante el codo de la curva en L y el principio de discrepancia de Morozov.}}{8}{}\protected@file@percent }
+\newlabel{fig:lcurve}{{5}{8}{}{figure.5}{}}
 \bibcite{ehrhardt2018}{1}
 \bibcite{kaipio2005}{2}
 \bibcite{groetsch2014}{3}
 \bibcite{wing1991}{4}
 \bibcite{cheney1991}{5}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Recuperación de $m_2(x)$ (pico gaussiano + escalón) y sensibilidad del error relativo al nivel de ruido.}}{9}{}\protected@file@percent }
+\newlabel{fig:m2}{{6}{9}{}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Comparación cuantitativa de métodos para $N=100$ y $\sigma _\eta = 5\times 10^{-3}$ ($\delta = 0.0387$).}}{9}{}\protected@file@percent }
+\newlabel{tab:comparacion}{{1}{9}{}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Conclusiones}{9}{}\protected@file@percent }
 \bibcite{unal2024}{6}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Comparación cuantitativa de métodos para $N=100$ y $\sigma _\eta = 5\times 10^{-3}$ ($\delta = 0.0387$).}}{7}{}\protected@file@percent }
-\newlabel{tab:comparacion}{{1}{7}{}{table.1}{}}
-\gdef \@abspage@last{7}
+\gdef \@abspage@last{10}

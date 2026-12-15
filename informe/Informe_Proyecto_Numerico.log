@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.25)  26 NOV 2026 00:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.25)  15 DEC 2026 01:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -158,6 +158,9 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 \Gm@dimlist=\toks25
 
 (C:\Users\alanc\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\alanc\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placeins.sty
+Package: placeins 2005/04/18  v 2.2
+)
 \c@teorema=\count298
 \c@proposicion=\count299
 \c@definicion=\count300
@@ -166,23 +169,27 @@ Package: iftex 2024/12/12 v1.0g TeX engine tests
 tex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count301
-) (Informe_Proyecto_Numerico.aux)
+) (Informe_Proyecto_Numerico.aux
+
+LaTeX Warning: Label `eq:volterra' multiply defined.
+
+)
 \openout1 = `Informe_Proyecto_Numerico.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 27.
-LaTeX Font Info:    ... okay on input line 27.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 28.
+LaTeX Font Info:    ... okay on input line 28.
 
 (C:\Users\alanc\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
 ii
@@ -243,12 +250,12 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 28.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 29.
 
 (C:\Users\alanc\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 28.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 29.
 
 
 (C:\Users\alanc\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
@@ -256,15 +263,18 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 [1
 
-{C:/Users/alanc/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
-Overfull \hbox (1.59036pt too wide) in paragraph at lines 69--70
-[]\T1/cmr/m/it/10.95 La ma-triz $\OT1/cmr/bx/n/10.95 G \OT1/cmr/m/n/10.95 = \OM
-L/cmm/m/it/10.95 h\OT1/cmr/bx/n/10.95 T$ \T1/cmr/m/it/10.95 sat-is-face $[]\OT1
-/cmr/m/n/10.95 (\OT1/cmr/bx/n/10.95 G\OT1/cmr/m/n/10.95 ) =
+{C:/Users/alanc/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}] [2]
+[3] [4] [5]
+Overfull \hbox (4.54927pt too wide) in paragraph at lines 325--329
+\T1/cmr/m/n/10.95 y se es-coge el codo de la curva, es de-cir, el punto de máx-
+ima cur-vatura de $\OT1/cmr/m/n/10.95 ([] \OMS/cmsy/m/n/10.95 k\OT1/cmr/bx/n/10
+.95 Gm[] \OMS/cmsy/m/n/10.95 ^^@ \OT1/cmr/bx/n/10.95 d\OMS/cmsy/m/n/10.95 k[]\O
+ML/cmm/m/it/10.95 ; [] \OMS/cmsy/m/n/10.95 k\OT1/cmr/bx/n/10.95 Lm[]\OMS/cmsy/m
+/n/10.95 k[]\OT1/cmr/m/n/10.95 )$\T1/cmr/m/n/10.95 .
  []
 
-[2] [3]
-Overfull \hbox (28.66084pt too wide) in paragraph at lines 144--145
+
+Overfull \hbox (28.66084pt too wide) in paragraph at lines 357--358
 \T1/cmr/m/n/10.95 lares $\OML/cmm/m/it/10.95 ^^[[]$\T1/cmr/m/n/10.95 . Para $\O
 ML/cmm/m/it/10.95 N \OMS/cmsy/m/n/10.95 2 f\OT1/cmr/m/n/10.95 16\OML/cmm/m/it/1
 0.95 ; \OT1/cmr/m/n/10.95 32\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.95 64\OML/cmm
@@ -281,97 +291,109 @@ OML/cmm/m/it/10.95 :\OT1/cmr/m/n/10.95 34\OML/cmm/m/it/10.95 ; \OT1/cmr/m/n/10.
 /n/10.95 g$\T1/cmr/m/n/10.95 ,
  []
 
-<../figures/fig1_condicionamiento_espectro.png, id=38, 787.743pt x 303.534pt>
+<../figures/fig1_condicionamiento_espectro.png, id=44, 787.743pt x 303.534pt>
 File: ../figures/fig1_condicionamiento_espectro.png Graphic file (type png)
 <use ../figures/fig1_condicionamiento_espectro.png>
 Package pdftex.def Info: ../figures/fig1_condicionamiento_espectro.png  used on
- input line 148.
+ input line 361.
 (pdftex.def)             Requested size: 453.83455pt x 174.87341pt.
-[4 <../figures/fig1_condicionamiento_espectro.png>]
-<../figures/fig2_inversion_directa_fallo.png, id=46, 787.743pt x 303.534pt>
+
+LaTeX Warning: Reference `eq:cota_error' on page 6 undefined on input line 367.
+
+
+[6]
+<../figures/fig2_inversion_directa_fallo.png, id=51, 787.743pt x 303.534pt>
 File: ../figures/fig2_inversion_directa_fallo.png Graphic file (type png)
 <use ../figures/fig2_inversion_directa_fallo.png>
 Package pdftex.def Info: ../figures/fig2_inversion_directa_fallo.png  used on i
-nput line 158.
+nput line 371.
 (pdftex.def)             Requested size: 453.83455pt x 174.87341pt.
-<../figures/fig3_picard_y_filtros.png, id=47, 787.743pt x 303.534pt>
+<../figures/fig3_picard_y_filtros.png, id=52, 787.743pt x 303.534pt>
 File: ../figures/fig3_picard_y_filtros.png Graphic file (type png)
 <use ../figures/fig3_picard_y_filtros.png>
 Package pdftex.def Info: ../figures/fig3_picard_y_filtros.png  used on input li
-ne 165.
+ne 378.
 (pdftex.def)             Requested size: 453.83455pt x 174.87341pt.
-<../figures/fig4_tsvd_y_tikhonov_m1.png, id=48, 823.878pt x 310.761pt>
+<../figures/fig4_tsvd_y_tikhonov_m1.png, id=53, 823.878pt x 310.761pt>
 File: ../figures/fig4_tsvd_y_tikhonov_m1.png Graphic file (type png)
 <use ../figures/fig4_tsvd_y_tikhonov_m1.png>
 Package pdftex.def Info: ../figures/fig4_tsvd_y_tikhonov_m1.png  used on input 
-line 175.
+line 388.
 (pdftex.def)             Requested size: 453.83455pt x 171.17987pt.
-<../figures/fig5_curva_L_y_morozov.png, id=49, 787.743pt x 303.534pt>
+<../figures/fig5_curva_L_y_morozov.png, id=54, 787.743pt x 303.534pt>
 File: ../figures/fig5_curva_L_y_morozov.png Graphic file (type png)
 <use ../figures/fig5_curva_L_y_morozov.png>
 Package pdftex.def Info: ../figures/fig5_curva_L_y_morozov.png  used on input l
-ine 182.
+ine 395.
 (pdftex.def)             Requested size: 453.83455pt x 174.87341pt.
-<../figures/fig6_comparacion_m2_y_sensibilidad.png, id=50, 823.878pt x 310.761p
+<../figures/fig6_comparacion_m2_y_sensibilidad.png, id=55, 823.878pt x 310.761p
 t>
 File: ../figures/fig6_comparacion_m2_y_sensibilidad.png Graphic file (type png)
 
 <use ../figures/fig6_comparacion_m2_y_sensibilidad.png>
 Package pdftex.def Info: ../figures/fig6_comparacion_m2_y_sensibilidad.png  use
-d on input line 189.
+d on input line 402.
 (pdftex.def)             Requested size: 453.83455pt x 171.17987pt.
- [5 <../figures/fig2_inversion_directa_fallo.png> <../figures/fig3_picard_y_fil
-tros.png>] [6 <../figures/fig4_tsvd_y_tikhonov_m1.png> <../figures/fig5_curva_L
-_y_morozov.png> <../figures/fig6_comparacion_m2_y_sensibilidad.png>] [7] (Infor
-me_Proyecto_Numerico.aux)
+ [7 <../figures/fig1_condicionamiento_espectro.png> <../figures/fig2_inversion_
+directa_fallo.png>] [8 <../figures/fig3_picard_y_filtros.png> <../figures/fig4_
+tsvd_y_tikhonov_m1.png> <../figures/fig5_curva_L_y_morozov.png>] [9 <../figures
+/fig6_comparacion_m2_y_sensibilidad.png>] [10]
+(Informe_Proyecto_Numerico.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: There were multiply-defined labels.
+
  ) 
 Here is how much of TeX's memory you used:
- 3530 strings out of 467871
- 52491 string characters out of 5418375
- 469381 words of memory out of 5000000
- 32363 multiletter control sequences out of 15000+600000
- 651732 words of font info for 105 fonts, out of 8000000 for 9000
+ 3578 strings out of 467871
+ 53467 string characters out of 5418375
+ 465970 words of memory out of 5000000
+ 32405 multiletter control sequences out of 15000+600000
+ 653071 words of font info for 107 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  57i,11n,65p,1743b,279s stack positions out of 10000i,1000n,20000p,200000b,200000s
- <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm
-1095.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
-0\ecrm0800.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
-/dpi600\ecbx1095.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
-pen/ec/dpi600\ecbx1200.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/ljfour
-/jknappen/ec/dpi600\ecti1095.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/
-ljfour/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fon
-ts/pk/ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\alanc\AppData\Local\MiKT
-eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1000.pk> <C:\Users\alanc\AppData\Loca
-l\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\alanc\AppDat
-a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\alanc\
-AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\
-alanc\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk><C:/U
-sers/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.
-pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/c
-m/cmbx8.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
-sfonts/cm/cmex10.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/
-public/amsfonts/cm/cmmi10.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fon
-ts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/alanc/AppData/Local/Programs/Mi
-KTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/alanc/AppData/Local/Pro
-grams/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/alanc/AppData/L
-ocal/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Users/alanc
-/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Use
-rs/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb>
-<C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
-r7.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfont
-s/cm/cmr8.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/
-amsfonts/cm/cmsy10.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type
-1/public/amsfonts/cm/cmsy7.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fo
-nts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/alanc/AppData/Local/Programs/M
-iKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/alanc/AppData/Lo
-cal/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
-Output written on Informe_Proyecto_Numerico.pdf (7 pages, 1113627 bytes).
+ <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm
+0800.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
+0\ecbx1095.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
+/dpi600\ecbx1200.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/ljfour/jknap
+pen/ec/dpi600\ecti1095.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/ljfour
+/jknappen/ec/dpi600\ecbx1440.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fonts/pk/
+ljfour/jknappen/ec/dpi600\ecrm1000.pk> <C:\Users\alanc\AppData\Local\MiKTeX\fon
+ts/pk/ljfour/jknappen/ec/dpi600\ecbx1000.pk> <C:\Users\alanc\AppData\Local\MiKT
+eX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1095.pk> <C:\Users\alanc\AppData\Loca
+l\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ectt1200.pk> <C:\Users\alanc\AppDat
+a\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecrm1200.pk> <C:\Users\alanc\
+AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx1728.pk><C:/Users/a
+lanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C
+:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx
+8.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
+/cm/cmex10.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public
+/amsfonts/cm/cmmi10.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/typ
+e1/public/amsfonts/cm/cmmi12.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/
+fonts/type1/public/amsfonts/cm/cmmi6.pfb><C:/Users/alanc/AppData/Local/Programs
+/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/alanc/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/alanc/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmib10.pfb><C:/Users/al
+anc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/
+Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.p
+fb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm
+/cmr7.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsf
+onts/cm/cmr8.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/type1/publ
+ic/amsfonts/cm/cmsy10.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX/fonts/t
+ype1/public/amsfonts/cm/cmsy7.pfb><C:/Users/alanc/AppData/Local/Programs/MiKTeX
+/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/alanc/AppData/Local/Program
+s/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb><C:/Users/alanc/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb>
+Output written on Informe_Proyecto_Numerico.pdf (10 pages, 1133296 bytes).
 PDF statistics:
- 548 PDF objects out of 1000 (max. 8388607)
+ 558 PDF objects out of 1000 (max. 8388607)
  0 named destinations out of 1000 (max. 500000)
  31 words of extra memory for PDF output out of 10000 (max. 10000000)
 

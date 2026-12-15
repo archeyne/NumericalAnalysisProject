@@ -8,6 +8,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage[margin=2.4cm]{geometry}
+\usepackage{placeins}
 
 \newtheorem{teorema}{Teorema}
 \newtheorem{proposicion}{Proposición}
@@ -22,7 +23,7 @@ Ana María Escobar Roa (\texttt{anescobarr@unal.edu.co}) \\
 Jose Fernando Ruiz Saiz (\texttt{joruizsa@unal.edu.co}) \\[0.5em]
 \normalsize Universidad Nacional de Colombia --- Sede Bogotá
 }
-\date{Noviembre de 2026}
+\date{Diciembre de 2026}
 
 \begin{document}
 \maketitle
@@ -50,88 +51,300 @@ la cual constituye una ecuación integral de Volterra de primer tipo con núcleo
 
 \section{Marco teórico y análisis numérico}
 
-\subsection{Discretización, invertibilidad y operador inverso}
-Sea $[a,b]$ dividido en $N$ subintervalos uniformes de paso $h = (b-a)/N$, con nodos $x_i = a + i h$ para $i = 1, \dots, N$ (y $d(a) = 0$). Al aproximar la integral~\eqref{eq:volterra} mediante sumas de Riemann por la derecha (regla del rectángulo):
+\subsection{Modelo directo, discretización e invertibilidad}
+El modelo directo en dimensión finita es
 \begin{equation}
-    d(x_i) \approx h \sum_{j=1}^{i} m(x_j), \qquad i = 1, \dots, N,
+d=Gm+\eta,\qquad G\in\mathbb{R}^{N\times N},\qquad m,d,\eta\in\mathbb{R}^N.
+\label{eq:modelo-directo}
 \end{equation}
-se obtiene el sistema lineal $\mathbf{d} = \mathbf{G}\mathbf{m}$, donde $\mathbf{G} = h\mathbf{T}$ y $\mathbf{T} \in \mathbb{R}^{N \times N}$ es la matriz triangular inferior de unos:
+En este trabajo se estudia el caso particular
 \begin{equation}
-    \mathbf{G} = h\mathbf{T} = h \begin{pmatrix}
-    1 & 0 & \cdots & 0 \\
-    1 & 1 & \cdots & 0 \\
-    \vdots & \vdots & \ddots & \vdots \\
-    1 & 1 & \cdots & 1
-    \end{pmatrix}.
+d(x)=\int_a^x m(z)\,dz,\qquad x\in[a,b],
+\label{eq:volterra}
+\end{equation}
+que es una ecuación integral de Volterra de primer tipo con núcleo $k(x,z)=1$ para $z\le x$ y $0$ en otro caso.
+
+Sea $[a,b]$ dividido en $N$ subintervalos uniformes de paso
+\begin{equation}
+h=\frac{b-a}{N},
+\end{equation}
+con nodos
+\begin{equation}
+x_i=a+ih,\qquad i=1,\dots,N,
+\end{equation}
+y $d(a)=0$. Al aproximar la integral \eqref{eq:volterra} mediante sumas de Riemann por la derecha (regla del rectángulo) se obtiene
+\begin{equation}
+d(x_i)\approx h\sum_{j=1}^{i}m(x_j),\qquad i=1,\dots,N.
+\label{eq:riemann}
+\end{equation}
+Por tanto, el sistema lineal discretizado es
+\begin{equation}
+\mathbf{d}=\mathbf{G}\mathbf{m},
+\label{eq:sistema-discreto}
+\end{equation}
+donde
+\begin{equation}
+\mathbf{G}=h\mathbf{T},
+\qquad
+\mathbf{T}\in\mathbb{R}^{N\times N},
+\end{equation}
+y $\mathbf{T}$ es la matriz triangular inferior de unos:
+\begin{equation}
+\mathbf{G}=h\mathbf{T}=h
+\begin{pmatrix}
+1&0&\cdots&0\\
+1&1&\cdots&0\\
+\vdots&\vdots&\ddots&\vdots\\
+1&1&\cdots&1
+\end{pmatrix}.
+\label{eq:G-hT}
 \end{equation}
 
 \begin{proposicion}[Invertibilidad e inversa explícita de $\mathbf{G}$]
-La matriz $\mathbf{G} = h\mathbf{T}$ satisface $\det(\mathbf{G}) = h^N \neq 0$ para todo $h > 0$, y su inversa exacta está dada por el operador de diferencias finitas hacia atrás:
+La matriz $\mathbf{G}=h\mathbf{T}$ satisface
 \begin{equation}
-    \mathbf{G}^{-1} = \frac{1}{h} \begin{pmatrix}
-    1 & 0 & 0 & \cdots & 0 \\
-    -1 & 1 & 0 & \cdots & 0 \\
-    0 & -1 & 1 & \cdots & 0 \\
-    \vdots & \ddots & \ddots & \ddots & \vdots \\
-    0 & \cdots & 0 & -1 & 1
-    \end{pmatrix},
-    \qquad
-    (\mathbf{G}^{-1}\mathbf{d})_i = \begin{cases}
-    d_1 / h, & i = 1, \\
-    (d_i - d_{i-1})/h, & i = 2, \dots, N.
-    \end{cases}
+\det(\mathbf{G})=h^N\neq 0
+\qquad\text{para todo }h>0,
+\end{equation}
+y su inversa exacta está dada por el operador de diferencias finitas hacia atrás:
+\begin{equation}
+\mathbf{G}^{-1}=\frac{1}{h}
+\begin{pmatrix}
+1&0&0&\cdots&0\\
+-1&1&0&\cdots&0\\
+0&-1&1&\cdots&0\\
+\vdots&&&\ddots&\\
+0&\cdots&0&-1&1
+\end{pmatrix},
+\qquad
+(\mathbf{G}^{-1}\mathbf{d})_i=
+\begin{cases}
+\dfrac{d_1}{h}, & i=1,\\[1ex]
+\dfrac{d_i-d_{i-1}}{h}, & i=2,\dots,N.
+\end{cases}
+\label{eq:G-inversa}
 \end{equation}
 \end{proposicion}
+
 \begin{proof}
-Dado que $\mathbf{T}$ es triangular inferior con entradas diagonales iguales a $1$, su determinante es $\det(\mathbf{T}) = \prod_{i=1}^N 1 = 1$. Por homogeneidad del determinante en $\mathbb{R}^{N\times N}$, $\det(\mathbf{G}) = \det(h\mathbf{T}) = h^N \det(\mathbf{T}) = h^N \neq 0$. Además, al multiplicar $\mathbf{G}^{-1}\mathbf{G}$, la fila $i > 1$ de $\mathbf{G}^{-1}$ resta la fila $i-1$ de $\mathbf{T}$ a la fila $i$ de $\mathbf{T}$, dejando únicamente un $1$ en la columna $i$ y ceros en las demás, por lo que $\mathbf{G}^{-1}\mathbf{G} = \mathbf{I}$.
+Dado que $\mathbf{T}$ es triangular inferior con entradas diagonales iguales a $1$,
+\begin{equation}
+\det(\mathbf{T})=\prod_{i=1}^N 1=1.
+\end{equation}
+Por homogeneidad del determinante en $\mathbb{R}^{N\times N}$,
+\begin{equation}
+\det(\mathbf{G})=\det(h\mathbf{T})=h^N\det(\mathbf{T})=h^N\neq 0.
+\end{equation}
+Además, al multiplicar $\mathbf{G}^{-1}\mathbf{G}$, la fila $i>1$ de $\mathbf{G}^{-1}$ resta la fila $i-1$ de $\mathbf{T}$ a la fila $i$ de $\mathbf{T}$, dejando únicamente un $1$ en la columna $i$ y ceros en las demás, por lo que $\mathbf{G}^{-1}\mathbf{G}=\mathbf{I}$.
 \end{proof}
 
+La interpretación clave es que $\mathbf{G}^{-1}$ es exactamente un operador de diferencias finitas hacia atrás. Invertir $\mathbf{G}$ equivale, por tanto, a derivar numéricamente los datos:
+\begin{equation}
+(\mathbf{G}^{-1}\mathbf{d})_i\approx m(x_i)=d'(x_i).
+\end{equation}
+Esa es la raíz de la inestabilidad.
+
+Cabe aclarar una distinción notacional importante respecto de la eliminación gaussiana: al resolver $\mathbf{G}\mathbf{m}=\mathbf{d}$ mediante una factorización con pivoteo
+\begin{equation}
+\mathbf{PA}=\mathbf{L}_U\mathbf{U}_{LU},
+\end{equation}
+la matriz triangular inferior $\mathbf{L}_U$ es parte de la factorización algebraica del sistema y no regulariza el problema. De hecho, $\mathbf{PA}=\mathbf{L}_U\mathbf{U}_{LU}$ reproduce exactamente la misma solución inestable $\mathbf{G}^{-1}\mathbf{d}$. Por el contrario, la matriz $L$ en Tikhonov es un operador de penalización elegido para imponer regularidad sobre $\mathbf{m}$; no es la misma $L$ de la factorización LU.
+
 \subsection{Cotas de error, cancelación sustractiva y mal condicionamiento}
-Aunque $\mathbf{G}$ es invertible, el error total al resolver $\mathbf{m} = \mathbf{G}^{-1}\mathbf{d}^{\text{ruidoso}}$ combina dos fuentes opuestas~\cite{cheney1991}:
-\begin{enumerate}
-    \item \textbf{Error de discretización (truncamiento):} Para $m \in C^1[a,b]$, el error de la regla del rectángulo en el problema directo es $\mathcal{O}(h)$, y el error de truncamiento de la diferencia finita hacia atrás $(d(x_i) - d(x_{i-1}))/h = d'(x_i) - \frac{h}{2}d''(\xi_i)$ también es $\mathcal{O}(h)$ (con $\|d''\|_\infty = \|m'\|_\infty$).
-    \item \textbf{Propagación del ruido y redondeo:} Si las observaciones tienen un error acotado $|\eta_i| \le \epsilon$ (debido a ruido de medición o error de redondeo en máquina), la diferencia finita produce:
-    \begin{equation}
-        \left|\frac{\tilde{d}_i - \tilde{d}_{i-1}}{h} - \frac{d_i - d_{i-1}}{h}\right| = \frac{|\eta_i - \eta_{i-1}|}{h} \le \frac{2\epsilon}{h}.
-    \end{equation}
-    Adicionalmente, cuando $h \to 0$, $d_i \approx d_{i-1}$, lo que induce \emph{cancelación sustractiva} en $d_i - d_{i-1}$.
-\end{enumerate}
-Por lo tanto, la cota de error total para la inversión directa satisface:
+Aunque $\mathbf{G}$ es invertible, el error total al resolver
 \begin{equation}
-    \|\mathbf{m}^{\text{naive}} - \mathbf{m}_{\text{ver}}\|_\infty \le C_1 h + \frac{2\epsilon}{h},
-    \label{eq:cota_error}
+\mathbf{m}^{naive}=\mathbf{G}^{-1}\mathbf{d}^{ruidoso}
 \end{equation}
-lo que explica el comportamiento paradójico al refinar la malla: disminuir $h$ reduce el error de truncamiento, pero dispara el término $\mathcal{O}(\epsilon/h)$.
+combina dos fuentes opuestas.
 
-Desde la perspectiva del álgebra lineal, la descomposición en valores singulares (SVD) $\mathbf{G} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^T$, con $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_N > 0$, permite escribir la solución ingenua como:
+\paragraph{Error de discretización (truncamiento).}
+Para $m\in C^1[a,b]$, el error de la regla del rectángulo en el problema directo es $\mathcal{O}(h)$, y el error de truncamiento de la diferencia finita hacia atrás
 \begin{equation}
-    \mathbf{m}^{\text{naive}} = \mathbf{G}^{-1}(\mathbf{d}_{\text{limpio}} + \boldsymbol{\eta}) = \mathbf{m}_{\text{limpio}} + \sum_{i=1}^{N} \frac{\mathbf{u}_i^T \boldsymbol{\eta}}{\sigma_i} \mathbf{v}_i.
-    \label{eq:amplificacion_svd}
+\frac{d(x_i)-d(x_{i-1})}{h}=d'(x_i)-\frac{h}{2}d''(\xi_i)
 \end{equation}
-Los valores singulares de la matriz de integración decaen como $\sigma_i \approx \frac{b-a}{(i - 1/2)\pi}$, por lo que $\kappa_2(\mathbf{G}) = \sigma_1/\sigma_N \sim \mathcal{O}(1/h) = \mathcal{O}(N)$. Los vectores singulares $\mathbf{v}_i$ asociados a los valores singulares más pequeños oscilan a alta frecuencia; al dividir por $\sigma_i \ll 1$, el ruido $\boldsymbol{\eta}$ se amplifica drásticamente en esos modos.
+también es $\mathcal{O}(h)$, con $\|d''\|_{\infty}=\|m'\|_{\infty}$.
 
-Cabe aclarar una distinción notacional importante respecto a la eliminación gaussiana: al resolver $\mathbf{G}\mathbf{m} = \mathbf{d}$ mediante factorización $\mathbf{P}\mathbf{A} = \mathbf{L}_{\text{LU}}\mathbf{U}_{\text{LU}}$ (con pivoteo parcial escalado), la matriz triangular inferior $\mathbf{L}_{\text{LU}}$ es parte de la factorización algebraica del sistema y \emph{no} regulariza el problema (de hecho, $\mathbf{P}\mathbf{A}=\mathbf{L}_{\text{LU}}\mathbf{U}_{\text{LU}}$ reproduce exactamente la misma solución inestable $\mathbf{G}^{-1}\mathbf{d}$). Por el contrario, la matriz $\mathbf{L}$ en Tikhonov es un operador de penalización elegido para imponer regularidad sobre $\mathbf{m}$.
-
-\subsection{Métodos de regularización}
-
-\subsubsection{SVD truncada (TSVD)}
-Para suprimir la amplificación de los modos asociados a $\sigma_i$ pequeños, la SVD truncada conserva únicamente los $k < N$ primeros términos de la expansión:
+\paragraph{Propagación del ruido y redondeo.}
+Si las observaciones tienen un error acotado $|\eta_i|\le \epsilon$, debido a ruido de medición o error de redondeo en máquina, la diferencia finita produce
 \begin{equation}
-    \mathbf{m}_k = \sum_{i=1}^{k} \frac{\mathbf{u}_i^T \mathbf{d}}{\sigma_i} \mathbf{v}_i.
+\left|
+\frac{\tilde{d}_i-\tilde{d}_{i-1}}{h}
+-
+\frac{d_i-d_{i-1}}{h}
+\right|
+=
+\frac{|\eta_i-\eta_{i-1}|}{h}
+\le
+\frac{2\epsilon}{h}.
+\label{eq:ruido-dif}
 \end{equation}
-El parámetro discreto $k$ controla el compromiso entre sesgo y varianza. Mediante el \emph{principio de discrepancia de Morozov}~\cite{kaipio2005,ehrhardt2018}, conociendo una cota del ruido $\delta \approx \|\boldsymbol{\eta}\|_2$, se escoge el menor $k$ tal que $\|\mathbf{G}\mathbf{m}_k - \mathbf{d}\|_2 \le \tau \delta$ (con $\tau \approx 1.05$).
+Adicionalmente, cuando $h\to 0$, se tiene $d_i\approx d_{i-1}$, lo que induce cancelación sustractiva en $d_i-d_{i-1}$.
 
-\subsubsection{Regularización de Tikhonov}
-La regularización de Tikhonov reemplaza el sistema mal condicionado por el problema de minimización penalizado:
+Por lo tanto, la cota de error total para la inversión directa satisface
 \begin{equation}
-    \min_{\mathbf{m} \in \mathbb{R}^N} \left\{ \|\mathbf{G}\mathbf{m} - \mathbf{d}\|_2^2 + \lambda^2 \|\mathbf{L}\mathbf{m}\|_2^2 \right\},
+\|\mathbf{m}^{naive}-\mathbf{m}_{ver}\|_{\infty}
+\le
+C_1h+\frac{2\epsilon}{h},
+\label{eq:cota-total}
 \end{equation}
-cuya solución satisface las ecuaciones normales $(\mathbf{G}^T\mathbf{G} + \lambda^2 \mathbf{L}^T\mathbf{L})\mathbf{m}_\lambda = \mathbf{G}^T\mathbf{d}$ (implementadas numéricamente mediante el sistema aumentado de mínimos cuadrados $\left[\mathbf{G};\,\lambda\mathbf{L}\right]\mathbf{m} \approx \left[\mathbf{d};\,\mathbf{0}\right]$ para evitar elevar al cuadrado el número de condición). Se consideran dos elecciones de $\mathbf{L}$:
-\begin{itemize}
-    \item $\mathbf{L} = \mathbf{I}$ (orden cero): penaliza la norma $\|\mathbf{m}\|_2$ e introduce factores de filtro espectrales suaves $f_i = \frac{\sigma_i^2}{\sigma_i^2 + \lambda^2}$ en la SVD.
-    \item $\mathbf{L} = \mathbf{D}_1 \in \mathbb{R}^{(N-1)\times N}$ (primer orden): operador discreto de primera derivada $(D_1 \mathbf{m})_i = (m_{i+1} - m_i)/h$, que penaliza la rugosidad $\|\mathbf{m}'\|_{L^2}$ y preserva la suavidad de la función recuperada.
-\end{itemize}
-Para seleccionar $\lambda^* > 0$, se emplean dos criterios: (i) el \emph{codo de la curva en L}, que maximiza la curvatura de $(\log\|\mathbf{G}\mathbf{m}_\lambda - \mathbf{d}\|_2, \log\|\mathbf{L}\mathbf{m}_\lambda\|_2)$, y (ii) el \emph{principio de discrepancia de Morozov}, que resuelve $\|\mathbf{G}\mathbf{m}_\lambda - \mathbf{d}\|_2 = \tau\delta$.
+lo que explica el comportamiento paradójico al refinar la malla: disminuir $h$ reduce el error de truncamiento, pero dispara el término $O(\epsilon/h)$.
+
+\subsection{SVD, número de condición y condición discreta de Picard}
+La descomposición en valores singulares de $\mathbf{G}$ es
+\begin{equation}
+\mathbf{G}=\mathbf{U}\mathbf{\Sigma}\mathbf{V}^T,
+\qquad
+\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_N>0.
+\end{equation}
+La solución ingenua se escribe como
+\begin{equation}
+\mathbf{m}^{naive}
+=
+\mathbf{G}^{-1}(\mathbf{d}_{limpio}+\boldsymbol{\eta})
+=
+\mathbf{m}_{limpio}
++
+\sum_{i=1}^{N}
+\frac{\mathbf{u}_i^T\boldsymbol{\eta}}{\sigma_i}\mathbf{v}_i.
+\label{eq:svd-ruido}
+\end{equation}
+Los valores singulares de la matriz de integración decaen como
+\begin{equation}
+\sigma_i\approx \frac{b-a}{(i-1/2)\pi},
+\end{equation}
+por lo que
+\begin{equation}
+\kappa_2(\mathbf{G})=\frac{\sigma_1}{\sigma_N}\sim O(1/h)=O(N).
+\end{equation}
+Los vectores singulares $\mathbf{v}_i$ asociados a los valores singulares más pequeños oscilan a alta frecuencia; al dividir por $\sigma_i\ll 1$, el ruido $\boldsymbol{\eta}$ se amplifica drásticamente en esos modos.
+
+La condición discreta de Picard establece que, para datos exactos, los coeficientes $\mathbf{u}_i^T\mathbf{d}_{exacto}$ deben decaer al menos tan rápido como $\sigma_i$, de modo que el cociente
+\begin{equation}
+\frac{\mathbf{u}_i^T\mathbf{d}_{exacto}}{\sigma_i}
+\end{equation}
+no explote. Con ruido, $\mathbf{u}_i^T\mathbf{d}_{ruidoso}$ se estanca en un piso de ruido del orden de $\delta$ mientras $\sigma_i\to 0$, haciendo que
+\begin{equation}
+\frac{|\mathbf{u}_i^T\mathbf{d}_{ruidoso}|}{\sigma_i}
+\end{equation}
+explote para los modos altos. Esto constituye una violación de la condición discreta de Picard y explica la aparición de oscilaciones de alta frecuencia en la solución ingenua.
+
+\subsection{SVD truncada (TSVD)}
+Para suprimir la amplificación de los modos asociados a $\sigma_i$ pequeños, la SVD truncada conserva únicamente los $k<N$ primeros términos de la expansión:
+\begin{equation}
+\mathbf{m}_k=\sum_{i=1}^{k}\frac{\mathbf{u}_i^T\mathbf{d}}{\sigma_i}\mathbf{v}_i.
+\label{eq:tsvd}
+\end{equation}
+El parámetro discreto $k$ controla el compromiso entre sesgo y varianza. TSVD actúa como un filtro duro:
+\begin{equation}
+f_i=
+\begin{cases}
+1,& i\le k,\\
+0,& i>k.
+\end{cases}
+\end{equation}
+Mediante el principio de discrepancia de Morozov, conociendo una cota del ruido $\delta\approx\|\boldsymbol{\eta}\|_2$, se escoge el menor $k$ tal que
+\begin{equation}
+\|\mathbf{G}\mathbf{m}_k-\mathbf{d}\|_2\le \tau\delta,
+\qquad \tau\approx 1.05.
+\label{eq:morozov-k}
+\end{equation}
+
+\subsection{Regularización de Tikhonov}
+La regularización de Tikhonov reemplaza el sistema mal condicionado por el problema de minimización penalizado
+\begin{equation}
+\min_{\mathbf{m}\in\mathbb{R}^N}
+\left\{
+\|\mathbf{G}\mathbf{m}-\mathbf{d}\|_2^2
++
+\lambda^2\|\mathbf{L}\mathbf{m}\|_2^2
+\right\},
+\label{eq:tikhonov}
+\end{equation}
+cuya solución satisface las ecuaciones normales
+\begin{equation}
+(\mathbf{G}^T\mathbf{G}+\lambda^2\mathbf{L}^T\mathbf{L})\mathbf{m}_\lambda
+=
+\mathbf{G}^T\mathbf{d}.
+\label{eq:normales}
+\end{equation}
+Numéricamente, para evitar elevar al cuadrado el número de condición, se implementa el sistema aumentado de mínimos cuadrados
+\begin{equation}
+\min_{\mathbf{m}}
+\left\|
+\begin{bmatrix}
+\mathbf{G}\\
+\lambda\mathbf{L}
+\end{bmatrix}
+\mathbf{m}
+-
+\begin{bmatrix}
+\mathbf{d}\\
+\mathbf{0}
+\end{bmatrix}
+\right\|_2^2.
+\label{eq:sistema-aumentado}
+\end{equation}
+El parámetro $\lambda$ controla el compromiso entre fidelidad a los datos y regularidad.
+
+Se consideran dos elecciones de $\mathbf{L}$:
+
+\paragraph{$L=I$ (orden cero).}
+Se toma $L=I$, de modo que se penaliza $\|\mathbf{m}\|_2$. En la base SVD, Tikhonov con $L=I$ introduce factores de filtro espectrales suaves
+\begin{equation}
+f_i=\frac{\sigma_i^2}{\sigma_i^2+\lambda^2}.
+\label{eq:filtro-tikhonov}
+\end{equation}
+
+\paragraph{$L=D_1$ (primer orden).}
+Se toma $L=D_1\in\mathbb{R}^{(N-1)\times N}$, el operador discreto de primera derivada
+\begin{equation}
+(D_1\mathbf{m})_i=\frac{m_{i+1}-m_i}{h},
+\qquad i=1,\dots,N-1,
+\label{eq:D1}
+\end{equation}
+que penaliza la rugosidad $\|\mathbf{m}'\|_{L^2}$ y preserva la suavidad de la función recuperada. El factor $1/h$ en $D_1$ cambia la escala de $\lambda$, por lo que los valores de $\lambda$ para $L=I$ y $L=D_1$ no son directamente comparables. Además, para $L\ne I$, la Tikhonov no se diagonaliza simplemente con la SVD de $\mathbf{G}$; por eso se usa el sistema aumentado \eqref{eq:sistema-aumentado}.
+
+\subsection{Selección de parámetros: Morozov y curva en $L$}
+Para seleccionar $\lambda^*>0$ se emplean dos criterios.
+
+\paragraph{Principio de discrepancia de Morozov.}
+Se resuelve
+\begin{equation}
+\|\mathbf{G}\mathbf{m}_\lambda-\mathbf{d}\|_2=\tau\delta,
+\qquad \tau\approx 1.05,
+\label{eq:morozov-lambda}
+\end{equation}
+donde $\delta$ es una estimación o cota de $\|\boldsymbol{\eta}\|_2$, no la desviación estándar $\sigma_\eta$.
+
+\paragraph{Curva en $L$.}
+Se definen los puntos
+\begin{equation}
+x(\lambda)=\log\|\mathbf{G}\mathbf{m}_\lambda-\mathbf{d}\|_2,
+\qquad
+y(\lambda)=\log\|\mathbf{L}\mathbf{m}_\lambda\|_2,
+\end{equation}
+y se escoge el codo de la curva, es decir, el punto de máxima curvatura de
+$(\log\|\mathbf{G}\mathbf{m}_\lambda-\mathbf{d}\|_2,\log\|\mathbf{L}\mathbf{m}_\lambda\|_2)$.
+Este criterio equilibra fidelidad a los datos y suavidad de la solución.
+
+\subsection{Métricas de error}
+Para evaluar las reconstrucciones se usan el error relativo en norma $L_2$ y el error cuadrático medio (RMS). Sea $\mathbf{m}^{rec}$ la solución recuperada y $\mathbf{m}_{ver}$ la función verdadera evaluada en los nodos. Se define
+\begin{equation}
+E_{rel,L_2}
+=
+\frac{\|\mathbf{m}^{rec}-\mathbf{m}_{ver}\|_2}
+{\|\mathbf{m}_{ver}\|_2},
+\label{eq:error-rel}
+\end{equation}
+y
+\begin{equation}
+E_{RMS}
+=
+\sqrt{\frac{1}{N}\sum_{i=1}^{N}
+((\mathbf{m}^{rec})_i-(\mathbf{m}_{ver})_i)^2}.
+\label{eq:error-rms}
+\end{equation}
+Estas métricas permiten comparar cuantitativamente la inversión directa, TSVD y Tikhonov con $L=I$ y $L=D_1$.
 
 \section{Experimentos numéricos y resultados}
 Para evitar el denominado \emph{crimen inverso}~\cite{kaipio2005}, los datos sintéticos $\mathbf{d}^{\text{ruidoso}} = \mathbf{d}_{\text{exacto}} + \boldsymbol{\eta}$ se generaron evaluando analíticamente $d_{\text{exacto}}(x_i) = \int_0^{x_i} m(z)\,dz$ en $[0,1]$ y añadiendo ruido gaussiano $\boldsymbol{\eta} \sim \mathcal{N}(0, \sigma_\eta^2 \mathbf{I})$. Se probaron dos funciones:
@@ -211,6 +424,7 @@ Tikhonov $\mathbf{L}=\mathbf{D}_1$ (Morozov) & $\lambda^* = 1.22\times 10^{-3}$ 
 }
 \end{table}
 
+\FloatBarrier
 \section{Conclusiones}
 \begin{enumerate}
     \item Aunque la matriz de integración $\mathbf{G} = h\mathbf{T}$ es algebraicamente invertible ($\det\mathbf{G} = h^N \neq 0$), su número de condición crece linealmente con $N = 1/h$ y su inversa exacta corresponde a diferencias finitas hacia atrás, lo que propaga el ruido como $\mathcal{O}(\epsilon/h)$ e invalida la inversión directa al refinar la malla.
