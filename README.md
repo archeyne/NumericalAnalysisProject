@@ -149,3 +149,16 @@ python src/run_deconvolution_experiments.py
 # 3. Regenerar el cuaderno Jupyter (opcional)
 python src/build_notebook.py
 ```
+
+---
+
+## 6. Agradecimientos y créditos
+
+Agradecimientos especiales a los autores del trabajo **«Introducción a problemas inversos»** (`references/`), sobre el cual se fundamenta este proyecto —que, a grandes rasgos, constituye una revisión y estudio aplicado de su desarrollo—:
+
+- **Cristian Camilo Barreto Bejarano** (`cbarreto@unal.edu.co`)
+- **Juan Diego Murcia Porras** (`jmurciap@unal.edu.co`)
+- **Carlos Enrique Nosa Guzmán** (`cnosa@unal.edu.co`)
+- **Douglas Leonardo Velásquez Rodríguez** (`dovelasquezr@unal.edu.co`)
+
+Un agradecimiento especial a **Carlos Enrique Nosa Guzmán** por su asesoría, orientación y acompañamiento durante la realización de este proyecto.
